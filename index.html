@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Kumar Chauhan — Post-Quantum Cryptography Researcher</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 3rem 1.25rem;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--bg);
+      transition: background 0.15s ease;
+    }
+    a.btn:hover { background: var(--accent-hover); }
+    a.btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    a.btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    section {
+      margin-bottom: 2.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .card p, .bio p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tag">Cryptography &amp; Quantum-Safe Security</div>
+      <h1>Amit Kumar Chauhan</h1>
+      <p class="subtitle">Senior Researcher, Post-Quantum Cryptography Centre of Excellence · QNu Labs</p>
+      <div class="links">
+        <a class="btn" href="mailto:you@example.com">Email</a>
+        <a class="btn btn-outline" href="https://github.com/crypto-amit">GitHub</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
+        <a class="btn btn-outline" href="https://scholar.google.com">Google Scholar</a>
+      </div>
+    </header>
+
+    <section class="bio">
+      <h2>About</h2>
+      <p>
+        I work on designing, implementing, and evaluating quantum-resistant cryptographic systems—spanning
+        lattice-based schemes, side-channel resistance, embedded hardware implementations, and
+        cryptographic migration frameworks. I also mentor emerging researchers and contribute to
+        cryptography standards and curriculum development.
+      </p>
+    </section>
+
+    <section>
+      <h2>Research &amp; Focus Areas</h2>
+      <div class="pills">
+        <span class="pill">Post-Quantum Cryptography (PQC)</span>
+        <span class="pill">Lattice-Based Cryptography</span>
+        <span class="pill">ML-KEM &amp; ML-DSA</span>
+        <span class="pill">Side-Channel Resistance</span>
+        <span class="pill">Fully Homomorphic Encryption</span>
+        <span class="pill">Embedded Security</span>
+        <span class="pill">Cryptography Bill of Materials (CBOM)</span>
+        <span class="pill">Free Space QKD Standards</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Experience &amp; Roles</h2>
+      <div class="card">
+        <h3>Senior Researcher — Post-Quantum Cryptography Centre of Excellence</h3>
+        <div class="meta">QNu Labs · Bengaluru</div>
+        <p>Security evaluation, PQC integration, and mentoring university interns through the SPARQ 2026 program.</p>
+      </div>
+      <div class="card">
+        <h3>Adjunct Faculty</h3>
+        <div class="meta">Dr. SPM IIIT Naya Raipur</div>
+        <p>Designed and delivered an elective course and lab sessions on Post-Quantum Cryptography, covering ML-KEM and ML-DSA.</p>
+      </div>
+      <div class="card">
+        <h3>Standards Working Group &amp; Forum Member</h3>
+        <div class="meta">Telecommunication Engineering Centre (TEC), DoT</div>
+        <p>Contributed to formulating national standards for Free Space Quantum Key Distribution (QKD).</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Amit Kumar Chauhan · Hosted on GitHub Pages</p>
+    </footer>
+  </main>
+</body>
+</html>
