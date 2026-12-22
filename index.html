@@ -14,7 +14,7 @@
       --link: #1d4ed8;
       --link-hover: #0f349c;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -188,10 +188,9 @@
       <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
       <nav aria-label="Primary">
         <button type="button" class="active" data-tab="home" onclick="showTab('home')">Home</button>
-        <button type="button" data-tab="cv" onclick="showTab('cv')">CV</button>
         <button type="button" data-tab="research" onclick="showTab('research')">Research</button>
         <button type="button" data-tab="teaching" onclick="showTab('teaching')">Teaching</button>
-        <button type="button" data-tab="activities" onclick="showTab('activities')">Activities</button>
+        <button type="button" data-tab="blogs" onclick="showTab('blogs')">Blogs</button>
       </nav>
     </div>
   </header>
@@ -205,7 +204,6 @@
         <li>Bangalore, India</li>
       </ul>
       <ul class="contact-links">
-        <li><a href="mailto:akcindia.macs@gmail.com">Email (Personal)</a></li>
         <li><a href="mailto:amit.c@qnulabs.com">Email (QNu Labs)</a></li>
         <li><a href="https://github.com/crypto-amit" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://sites.google.com/view/amitchauhan" target="_blank" rel="noopener">Google Site</a></li>
@@ -215,7 +213,6 @@
     <main>
       <!-- HOME -->
       <section id="tab-home" class="tab-panel active">
-      
         <h2>Biography</h2>
         <ul class="std-list">
           <li>
@@ -267,17 +264,6 @@
         </p>
       </section>
 
-      <!-- CV -->
-      <section id="tab-cv" class="tab-panel">
-        <h2>Education &amp; Experience</h2>
-        <ul class="std-list">
-          <li><strong>Senior Research Associate</strong> — QNu Labs Pvt. Ltd., Bangalore</li>
-          <li><strong>Research Engineer (PQC Group)</strong> — Centre for Development of Telematics (C-DOT), New Delhi</li>
-          <li><strong>Ph.D. in Cryptography</strong> — Dept. of CSE, IIT Ropar (Advisor: Prof. Somitra Kumar Sanadhya; thesis defended April 13, 2022)</li>
-          <li><strong>M.Tech. in Computer Science</strong> — IIIT Delhi (Cryptology Research Group; worked with Dr. Donghoon Chang)</li>
-        </ul>
-      </section>
-
       <!-- RESEARCH -->
       <section id="tab-research" class="tab-panel">
         <h2>Selected Publications &amp; Milestones</h2>
@@ -296,9 +282,9 @@
         <p>Add your courses, lectures, and lab notes from your Google Site Teaching tab here.</p>
       </section>
 
-      <!-- ACTIVITIES -->
-      <section id="tab-activities" class="tab-panel">
-        <h2>Activities &amp; Memberships</h2>
+      <!-- BLOGS -->
+      <section id="tab-blogs" class="tab-panel">
+        <h2>Blogs</h2>
         <ul class="std-list">
           <li>Life Member, Cryptology Research Society of India (Membership ID: S/0262)</li>
         </ul>
