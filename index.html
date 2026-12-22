@@ -174,7 +174,7 @@
         border-bottom: 1px solid var(--border);
         padding-bottom: 1.5rem;
       }
-      .avatar-placeholder { width: 120px; height: 120px; font-size: 1.6rem; }
+      .avatar { width: 120px; height: 120px; }
     }
   </style>
 </head>
@@ -184,16 +184,16 @@
       <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
       <nav aria-label="Primary">
         <button type="button" class="active" data-tab="home" onclick="showTab('home')">Home</button>
-        <button type="button" data-tab="research" onclick="showTab('research')">Research</button>
+        <button type="button" data-tab="research" onclick="showTab('research')">Publications &amp; Talks</button>
         <button type="button" data-tab="teaching" onclick="showTab('teaching')">Teaching</button>
-        <button type="button" data-tab="blogs" onclick="showTab('blogs')">Blogs</button>
+        <button type="button" data-tab="blogs" onclick="showTab('blogs')">Blogs / News</button>
       </nav>
     </div>
   </header>
 
   <div class="container">
     <aside>
-      <div class="avatar-placeholder" aria-hidden="true">AKC</div>
+      <img class="avatar" src="profile.jpg" alt="Amit Kumar Chauhan" />
       <div class="sidebar-name">Amit Kumar Chauhan</div>
       <div class="sidebar-role">Senior Researcher, QNu Labs</div>
       <ul class="meta-list">
@@ -216,7 +216,7 @@
             Senior Research Associate, PQC Centre of Excellence, <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, Bangalore
             <ul class="std-list">
               <li>Co-Supervisor, Department of ECE, NIT Durgapur</li>
-              <li>Guest Faculty with BICIT, BSF</li>li
+              <li>Guest Faculty with BICIT, BSF</li>
               <li>Adjunct Faculty at IIIT Naya Raipur</li>
               <li>Life Member, Cryptology Research Society of India (Membership ID: S/0262)</li>
             </ul>
@@ -297,8 +297,8 @@
           <li>2011: Qualified GATE fellowship exam in Mathematics with AIR-235.</li>
         </ul>
       </section>
-      
-      <!-- RESEARCH -->
+
+      <!-- PUBLICATIONS & TALKS -->
       <section id="tab-research" class="tab-panel">
         <h2>Publications <span class="note-small">[Author naming convention: culture statement] · <a href="https://dblp.org/pid/177/1990.html" target="_blank" rel="noopener">DBLP</a></span></h2>
         <ul class="std-list">
@@ -441,9 +441,9 @@
         </p>
       </section>
 
-      <!-- BLOGS -->
+      <!-- BLOGS / NEWS -->
       <section id="tab-blogs" class="tab-panel">
-        <h2>Blogs</h2>
+        <h2>Blogs / News</h2>
         <ul class="std-list">
           <li>Life Member, Cryptology Research Society of India (Membership ID: S/0262)</li>
         </ul>
