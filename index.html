@@ -1,191 +1,291 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal academic and researcher webpage of Amit Kumar Chauhan, Senior Researcher in the Post-Quantum Cryptography Centre of Excellence at QNu Labs, Bengaluru." />
   <title>Amit Kumar Chauhan — Post-Quantum Cryptography Researcher</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --border: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 3rem 1.25rem;
-    }
-    main {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    header {
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-    h1 {
-      font-size: 2.25rem;
-      line-height: 1.2;
-      margin-bottom: 0.6rem;
-    }
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-    .links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    a.btn {
-      display: inline-block;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--accent);
-      color: var(--bg);
-      transition: background 0.15s ease;
-    }
-    a.btn:hover { background: var(--accent-hover); }
-    a.btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    a.btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    section {
-      margin-bottom: 2.5rem;
-    }
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-      color: var(--text);
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.25rem;
-      color: var(--text);
-    }
-    .meta {
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .card p, .bio p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-  </style>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            darkBg: '#0b1120',
+            darkCard: '#131c31',
+            darkBorder: '#1e293b',
+            darkText: '#f1f5f9',
+            darkMuted: '#94a3b8',
+            accent: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
-  <main>
-    <header>
-      <div class="tag">Cryptography &amp; Quantum-Safe Security</div>
-      <h1>Amit Kumar Chauhan</h1>
-      <p class="subtitle">Senior Researcher, Post-Quantum Cryptography Centre of Excellence · QNu Labs</p>
-      <div class="links">
-        <a class="btn" href="mailto:you@example.com">Email</a>
-        <a class="btn btn-outline" href="https://github.com/crypto-amit">GitHub</a>
-        <a class="btn btn-outline" href="https://linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
-        <a class="btn btn-outline" href="https://scholar.google.com">Google Scholar</a>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-darkText font-sans antialiased transition-colors duration-300 selection:bg-sky-500/30 selection:text-sky-200 min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar with Theme Toggle -->
+  <nav aria-label="Primary" class="w-full max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
+    <a href="#" class="text-sm font-semibold tracking-tight text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-accent transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+      crypto-amit<span class="text-sky-600 dark:text-accent">.github.io</span>
+    </a>
+
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle light or dark theme"
+      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-sky-400 dark:border-darkBorder dark:bg-darkCard dark:text-darkMuted dark:hover:text-accent dark:hover:border-accent/60 transition-all text-xs font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer"
+    >
+      <!-- Sun Icon (shown in dark mode) -->
+      <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+      </svg>
+      <!-- Moon Icon (shown in light mode) -->
+      <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+      </svg>
+      <span id="theme-label">Light Mode</span>
+    </button>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-12 flex-grow">
+
+    <!-- 1. Header / Hero Section -->
+    <header class="pb-10 mb-10 border-b border-slate-200 dark:border-darkBorder">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-500/10 dark:text-accent border border-sky-200 dark:border-sky-500/20 text-xs font-semibold tracking-wider uppercase mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-600 dark:bg-accent"></span>
+        Cryptography &amp; Quantum-Safe Security
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-darkText mb-4 leading-tight">
+        Amit Kumar Chauhan
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-600 dark:text-darkMuted max-w-2xl leading-relaxed mb-8">
+        Senior Researcher, Post-Quantum Cryptography Centre of Excellence ·
+        <span class="text-slate-900 dark:text-slate-200 font-medium">QNu Labs</span>
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Email (Primary) -->
+        <a
+          href="mailto:you@example.com"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-accent dark:hover:bg-sky-300 text-white dark:text-darkBg font-semibold text-sm shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent dark:focus:ring-offset-darkBg"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          Email
+        </a>
+
+        <!-- GitHub -->
+        <a
+          href="https://github.com/crypto-amit"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-500 hover:text-sky-600 text-slate-800 dark:border-darkBorder dark:bg-darkCard dark:text-darkText dark:hover:border-accent dark:hover:text-accent font-medium text-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          GitHub
+        </a>
+
+        <!-- LinkedIn -->
+        <a
+          href="https://linkedin.com/in/YOUR-HANDLE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-500 hover:text-sky-600 text-slate-800 dark:border-darkBorder dark:bg-darkCard dark:text-darkText dark:hover:border-accent dark:hover:text-accent font-medium text-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          LinkedIn
+        </a>
+
+        <!-- Google Scholar -->
+        <a
+          href="https://scholar.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-500 hover:text-sky-600 text-slate-800 dark:border-darkBorder dark:bg-darkCard dark:text-darkText dark:hover:border-accent dark:hover:text-accent font-medium text-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z" />
+          </svg>
+          Google Scholar
+        </a>
       </div>
     </header>
 
-    <section class="bio">
-      <h2>About</h2>
-      <p>
-        I work on designing, implementing, and evaluating quantum-resistant cryptographic systems—spanning
-        lattice-based schemes, side-channel resistance, embedded hardware implementations, and
-        cryptographic migration frameworks. I also mentor emerging researchers and contribute to
-        cryptography standards and curriculum development.
-      </p>
-    </section>
-
-    <section>
-      <h2>Research &amp; Focus Areas</h2>
-      <div class="pills">
-        <span class="pill">Post-Quantum Cryptography (PQC)</span>
-        <span class="pill">Lattice-Based Cryptography</span>
-        <span class="pill">ML-KEM &amp; ML-DSA</span>
-        <span class="pill">Side-Channel Resistance</span>
-        <span class="pill">Fully Homomorphic Encryption</span>
-        <span class="pill">Embedded Security</span>
-        <span class="pill">Cryptography Bill of Materials (CBOM)</span>
-        <span class="pill">Free Space QKD Standards</span>
+    <!-- 2. About Section -->
+    <section aria-labelledby="about-heading" class="mb-12">
+      <h2 id="about-heading" class="text-xl font-bold tracking-tight text-slate-900 dark:text-darkText mb-4 flex items-center gap-2.5">
+        <span class="w-1 h-5 rounded-full bg-sky-600 dark:bg-accent"></span>
+        About
+      </h2>
+      <div class="rounded-2xl bg-white border border-slate-200 dark:bg-darkCard dark:border-darkBorder p-6 sm:p-7 shadow-sm">
+        <p class="text-slate-600 dark:text-darkMuted leading-relaxed text-base">
+          I work on designing, implementing, and evaluating quantum-resistant cryptographic systems—spanning
+          <span class="text-slate-900 dark:text-slate-200 font-medium">lattice-based schemes</span>,
+          <span class="text-slate-900 dark:text-slate-200 font-medium">side-channel resistance</span>,
+          <span class="text-slate-900 dark:text-slate-200 font-medium">embedded hardware implementations</span>, and
+          <span class="text-slate-900 dark:text-slate-200 font-medium">cryptographic migration frameworks</span>.
+          Alongside applied research, I actively mentor emerging researchers and contribute to national cryptography standards and curriculum development.
+        </p>
       </div>
     </section>
 
-    <section>
-      <h2>Selected Experience &amp; Roles</h2>
-      <div class="card">
-        <h3>Senior Researcher — Post-Quantum Cryptography Centre of Excellence</h3>
-        <div class="meta">QNu Labs · Bengaluru</div>
-        <p>Security evaluation, PQC integration, and mentoring university interns through the SPARQ 2026 program.</p>
-      </div>
-      <div class="card">
-        <h3>Adjunct Faculty</h3>
-        <div class="meta">Dr. SPM IIIT Naya Raipur</div>
-        <p>Designed and delivered an elective course and lab sessions on Post-Quantum Cryptography, covering ML-KEM and ML-DSA.</p>
-      </div>
-      <div class="card">
-        <h3>Standards Working Group &amp; Forum Member</h3>
-        <div class="meta">Telecommunication Engineering Centre (TEC), DoT</div>
-        <p>Contributed to formulating national standards for Free Space Quantum Key Distribution (QKD).</p>
+    <!-- 3. Research & Focus Areas -->
+    <section aria-labelledby="research-heading" class="mb-12">
+      <h2 id="research-heading" class="text-xl font-bold tracking-tight text-slate-900 dark:text-darkText mb-4 flex items-center gap-2.5">
+        <span class="w-1 h-5 rounded-full bg-sky-600 dark:bg-accent"></span>
+        Research &amp; Focus Areas
+      </h2>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Post-Quantum Cryptography (PQC)
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Lattice-Based Cryptography
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          ML-KEM &amp; ML-DSA
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Side-Channel Resistance
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Fully Homomorphic Encryption
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Embedded Security
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Cryptography Bill of Materials (CBOM)
+        </span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
+          Free Space QKD Standards
+        </span>
       </div>
     </section>
 
-    <footer>
-      <p>© 2026 Amit Kumar Chauhan · Hosted on GitHub Pages</p>
-    </footer>
+    <!-- 4. Selected Experience & Roles -->
+    <section aria-labelledby="experience-heading" class="mb-8">
+      <h2 id="experience-heading" class="text-xl font-bold tracking-tight text-slate-900 dark:text-darkText mb-4 flex items-center gap-2.5">
+        <span class="w-1 h-5 rounded-full bg-sky-600 dark:bg-accent"></span>
+        Selected Experience &amp; Roles
+      </h2>
+
+      <div class="grid gap-4">
+        <!-- Card 1: QNu Labs -->
+        <article class="rounded-2xl bg-white border border-slate-200 hover:border-sky-300 dark:bg-darkCard dark:border-darkBorder dark:hover:border-accent/50 p-6 transition-all shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-darkText">
+              Senior Researcher
+            </h3>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-accent">
+              QNu Labs · Bengaluru
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-darkMuted leading-relaxed">
+            Post-Quantum Cryptography Centre of Excellence. Leading security evaluation and PQC integration initiatives, and mentoring university interns through the SPARQ 2026 program.
+          </p>
+        </article>
+
+        <!-- Card 2: IIIT Naya Raipur -->
+        <article class="rounded-2xl bg-white border border-slate-200 hover:border-sky-300 dark:bg-darkCard dark:border-darkBorder dark:hover:border-accent/50 p-6 transition-all shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-darkText">
+              Adjunct Faculty
+            </h3>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-accent">
+              Dr. SPM IIIT Naya Raipur
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-darkMuted leading-relaxed">
+            Designed and delivered an elective course and hands-on lab sessions on Post-Quantum Cryptography, covering NIST-standardized algorithms ML-KEM and ML-DSA.
+          </p>
+        </article>
+
+        <!-- Card 3: TEC, DoT -->
+        <article class="rounded-2xl bg-white border border-slate-200 hover:border-sky-300 dark:bg-darkCard dark:border-darkBorder dark:hover:border-accent/50 p-6 transition-all shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-darkText">
+              Standards Working Group &amp; Forum Member
+            </h3>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-accent">
+              Telecommunication Engineering Centre (TEC), DoT
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-darkMuted leading-relaxed">
+            Contributing to the formulation of national standards and technical requirements for Free Space Quantum Key Distribution (QKD).
+          </p>
+        </article>
+      </div>
+    </section>
+
   </main>
+
+  <!-- 5. Footer -->
+  <footer class="w-full max-w-4xl mx-auto px-5 sm:px-8 pb-10">
+    <div class="border-t border-slate-200 dark:border-darkBorder pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500 dark:text-darkMuted">
+      <p>© 2026 Amit Kumar Chauhan · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- Theme Toggle Script (defaults to dark mode, remembers user choice) -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      // Apply saved preference if available, otherwise default to dark
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else {
+          htmlEl.classList.add('dark');
+        }
+      } catch (e) {
+        // Fallback silently if localStorage is unavailable
+      }
+
+      function updateLabel() {
+        const isDark = htmlEl.classList.contains('dark');
+        themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+
+      updateLabel();
+
+      toggleBtn.addEventListener('click', function () {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore storage errors
+        }
+        updateLabel();
+      });
+    })();
+  </script>
 </body>
 </html>
