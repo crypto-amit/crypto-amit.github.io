@@ -1,291 +1,356 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal academic and researcher webpage of Amit Kumar Chauhan, Senior Researcher in the Post-Quantum Cryptography Centre of Excellence at QNu Labs, Bengaluru." />
-  <title>Amit Kumar Chauhan — Post-Quantum Cryptography Researcher</title>
+  <title>Amit Kumar Chauhan</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #222629;
+      --muted: #5f666d;
+      --border: #e5e7eb;
+      --panel: #f8f9fa;
+      --link: #1d4ed8;
+      --link-hover: #0f349c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
 
-  <!-- Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    /* Top navigation bar */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+    .topnav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; }
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: none;
+      border: none;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.25rem 0.1rem;
+      border-bottom: 2px solid transparent;
+    }
+    nav button.active,
+    nav button:hover {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            darkBg: '#0b1120',
-            darkCard: '#131c31',
-            darkBorder: '#1e293b',
-            darkText: '#f1f5f9',
-            darkMuted: '#94a3b8',
-            accent: '#38bdf8',
-          }
-        }
+    /* Two-column academic layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    /* Left sidebar */
+    aside {
+      position: sticky;
+      top: 76px;
+    }
+    .avatar-placeholder {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+    .sidebar-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+    .sidebar-role {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .meta-list {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .meta-list li { margin-bottom: 0.35rem; }
+    .contact-links {
+      list-style: none;
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+    }
+    .contact-links li { margin-bottom: 0.45rem; }
+
+    /* Main content */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .native-name {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .affil-list {
+      list-style: disc;
+      padding-left: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .affil-list li { margin-bottom: 0.4rem; }
+    .prev-note {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .office-line {
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .quote-box {
+      background: var(--panel);
+      border-left: 3px solid var(--muted);
+      padding: 0.85rem 1.1rem;
+      margin: 1.25rem 0 2rem;
+      font-style: italic;
+      color: var(--text);
+    }
+    .quote-cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h2:first-child { margin-top: 0; }
+    p { margin-bottom: 0.9rem; }
+    ul.std-list {
+      padding-left: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    ul.std-list li { margin-bottom: 0.45rem; }
+    .note-small {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
       }
-    };
-  </script>
+      aside {
+        position: static;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 1.5rem;
+      }
+      .avatar-placeholder { width: 120px; height: 120px; font-size: 1.6rem; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-darkText font-sans antialiased transition-colors duration-300 selection:bg-sky-500/30 selection:text-sky-200 min-h-screen flex flex-col">
-
-  <!-- Top Utility Bar with Theme Toggle -->
-  <nav aria-label="Primary" class="w-full max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
-    <a href="#" class="text-sm font-semibold tracking-tight text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-accent transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
-      crypto-amit<span class="text-sky-600 dark:text-accent">.github.io</span>
-    </a>
-
-    <button
-      id="theme-toggle"
-      type="button"
-      aria-label="Toggle light or dark theme"
-      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-sky-400 dark:border-darkBorder dark:bg-darkCard dark:text-darkMuted dark:hover:text-accent dark:hover:border-accent/60 transition-all text-xs font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer"
-    >
-      <!-- Sun Icon (shown in dark mode) -->
-      <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-      </svg>
-      <!-- Moon Icon (shown in light mode) -->
-      <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-      </svg>
-      <span id="theme-label">Light Mode</span>
-    </button>
-  </nav>
-
-  <!-- Main Content Container -->
-  <main class="w-full max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-12 flex-grow">
-
-    <!-- 1. Header / Hero Section -->
-    <header class="pb-10 mb-10 border-b border-slate-200 dark:border-darkBorder">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-500/10 dark:text-accent border border-sky-200 dark:border-sky-500/20 text-xs font-semibold tracking-wider uppercase mb-5">
-        <span class="w-1.5 h-1.5 rounded-full bg-sky-600 dark:bg-accent"></span>
-        Cryptography &amp; Quantum-Safe Security
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-darkText mb-4 leading-tight">
-        Amit Kumar Chauhan
-      </h1>
-
-      <p class="text-lg sm:text-xl text-slate-600 dark:text-darkMuted max-w-2xl leading-relaxed mb-8">
-        Senior Researcher, Post-Quantum Cryptography Centre of Excellence ·
-        <span class="text-slate-900 dark:text-slate-200 font-medium">QNu Labs</span>
-      </p>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- Email (Primary) -->
-        <a
-          href="mailto:you@example.com"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 dark:bg-accent dark:hover:bg-sky-300 text-white dark:text-darkBg font-semibold text-sm shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent dark:focus:ring-offset-darkBg"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-          </svg>
-          Email
-        </a>
-
-        <!-- GitHub -->
-        <a
-          href="https://github.com/crypto-amit"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-500 hover:text-sky-600 text-slate-800 dark:border-darkBorder dark:bg-darkCard dark:text-darkText dark:hover:border-accent dark:hover:text-accent font-medium text-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-          </svg>
-          GitHub
-        </a>
-
-        <!-- LinkedIn -->
-        <a
-          href="https://linkedin.com/in/YOUR-HANDLE"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-500 hover:text-sky-600 text-slate-800 dark:border-darkBorder dark:bg-darkCard dark:text-darkText dark:hover:border-accent dark:hover:text-accent font-medium text-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-          </svg>
-          LinkedIn
-        </a>
-
-        <!-- Google Scholar -->
-        <a
-          href="https://scholar.google.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-500 hover:text-sky-600 text-slate-800 dark:border-darkBorder dark:bg-darkCard dark:text-darkText dark:hover:border-accent dark:hover:text-accent font-medium text-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z" />
-          </svg>
-          Google Scholar
-        </a>
-      </div>
-    </header>
-
-    <!-- 2. About Section -->
-    <section aria-labelledby="about-heading" class="mb-12">
-      <h2 id="about-heading" class="text-xl font-bold tracking-tight text-slate-900 dark:text-darkText mb-4 flex items-center gap-2.5">
-        <span class="w-1 h-5 rounded-full bg-sky-600 dark:bg-accent"></span>
-        About
-      </h2>
-      <div class="rounded-2xl bg-white border border-slate-200 dark:bg-darkCard dark:border-darkBorder p-6 sm:p-7 shadow-sm">
-        <p class="text-slate-600 dark:text-darkMuted leading-relaxed text-base">
-          I work on designing, implementing, and evaluating quantum-resistant cryptographic systems—spanning
-          <span class="text-slate-900 dark:text-slate-200 font-medium">lattice-based schemes</span>,
-          <span class="text-slate-900 dark:text-slate-200 font-medium">side-channel resistance</span>,
-          <span class="text-slate-900 dark:text-slate-200 font-medium">embedded hardware implementations</span>, and
-          <span class="text-slate-900 dark:text-slate-200 font-medium">cryptographic migration frameworks</span>.
-          Alongside applied research, I actively mentor emerging researchers and contribute to national cryptography standards and curriculum development.
-        </p>
-      </div>
-    </section>
-
-    <!-- 3. Research & Focus Areas -->
-    <section aria-labelledby="research-heading" class="mb-12">
-      <h2 id="research-heading" class="text-xl font-bold tracking-tight text-slate-900 dark:text-darkText mb-4 flex items-center gap-2.5">
-        <span class="w-1 h-5 rounded-full bg-sky-600 dark:bg-accent"></span>
-        Research &amp; Focus Areas
-      </h2>
-      <div class="flex flex-wrap gap-2.5">
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Post-Quantum Cryptography (PQC)
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Lattice-Based Cryptography
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          ML-KEM &amp; ML-DSA
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Side-Channel Resistance
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Fully Homomorphic Encryption
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Embedded Security
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Cryptography Bill of Materials (CBOM)
-        </span>
-        <span class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700 dark:bg-darkCard dark:border-darkBorder dark:text-darkText dark:hover:border-accent/60 dark:hover:text-accent transition-colors shadow-sm">
-          Free Space QKD Standards
-        </span>
-      </div>
-    </section>
-
-    <!-- 4. Selected Experience & Roles -->
-    <section aria-labelledby="experience-heading" class="mb-8">
-      <h2 id="experience-heading" class="text-xl font-bold tracking-tight text-slate-900 dark:text-darkText mb-4 flex items-center gap-2.5">
-        <span class="w-1 h-5 rounded-full bg-sky-600 dark:bg-accent"></span>
-        Selected Experience &amp; Roles
-      </h2>
-
-      <div class="grid gap-4">
-        <!-- Card 1: QNu Labs -->
-        <article class="rounded-2xl bg-white border border-slate-200 hover:border-sky-300 dark:bg-darkCard dark:border-darkBorder dark:hover:border-accent/50 p-6 transition-all shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-darkText">
-              Senior Researcher
-            </h3>
-            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-accent">
-              QNu Labs · Bengaluru
-            </span>
-          </div>
-          <p class="text-sm text-slate-600 dark:text-darkMuted leading-relaxed">
-            Post-Quantum Cryptography Centre of Excellence. Leading security evaluation and PQC integration initiatives, and mentoring university interns through the SPARQ 2026 program.
-          </p>
-        </article>
-
-        <!-- Card 2: IIIT Naya Raipur -->
-        <article class="rounded-2xl bg-white border border-slate-200 hover:border-sky-300 dark:bg-darkCard dark:border-darkBorder dark:hover:border-accent/50 p-6 transition-all shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-darkText">
-              Adjunct Faculty
-            </h3>
-            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-accent">
-              Dr. SPM IIIT Naya Raipur
-            </span>
-          </div>
-          <p class="text-sm text-slate-600 dark:text-darkMuted leading-relaxed">
-            Designed and delivered an elective course and hands-on lab sessions on Post-Quantum Cryptography, covering NIST-standardized algorithms ML-KEM and ML-DSA.
-          </p>
-        </article>
-
-        <!-- Card 3: TEC, DoT -->
-        <article class="rounded-2xl bg-white border border-slate-200 hover:border-sky-300 dark:bg-darkCard dark:border-darkBorder dark:hover:border-accent/50 p-6 transition-all shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-darkText">
-              Standards Working Group &amp; Forum Member
-            </h3>
-            <span class="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-accent">
-              Telecommunication Engineering Centre (TEC), DoT
-            </span>
-          </div>
-          <p class="text-sm text-slate-600 dark:text-darkMuted leading-relaxed">
-            Contributing to the formulation of national standards and technical requirements for Free Space Quantum Key Distribution (QKD).
-          </p>
-        </article>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 5. Footer -->
-  <footer class="w-full max-w-4xl mx-auto px-5 sm:px-8 pb-10">
-    <div class="border-t border-slate-200 dark:border-darkBorder pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500 dark:text-darkMuted">
-      <p>© 2026 Amit Kumar Chauhan · Hosted on GitHub Pages</p>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
+      <nav aria-label="Primary">
+        <button type="button" class="active" data-tab="home" onclick="showTab('home')">Home</button>
+        <button type="button" data-tab="research" onclick="showTab('research')">Research</button>
+        <button type="button" data-tab="teaching" onclick="showTab="teaching"" onclick="showTab('teaching')">Teaching</button>
+        <button type="button" data-tab="students" onclick="showTab('students')">Students</button>
+        <button type="button" data-tab="service" onclick="showTab('service')">Service</button>
+      </nav>
     </div>
-  </footer>
+  </header>
 
-  <!-- Theme Toggle Script (defaults to dark mode, remembers user choice) -->
+  <div class="container">
+    <aside>
+      <div class="avatar-placeholder" aria-hidden="true">AKC</div>
+      <div class="sidebar-name">Amit Kumar Chauhan</div>
+      <div class="sidebar-role">Senior Researcher, PQC Centre of Excellence, QNu Labs</div>
+      <ul class="meta-list">
+        <li>Bengaluru, Karnataka</li>
+        <li>QNu Labs</li>
+      </ul>
+      <ul class="contact-links">
+        <li><a href="mailto:amit@example.com">Email</a></li>
+        <li><a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a href="https://github.com/crypto-amit" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <!-- HOME -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="native-name">अमित कुमार चौहान</div>
+        <h1>Senior Researcher, Post-Quantum Cryptography Centre of Excellence, QNu Labs</h1>
+
+        <ul class="affil-list">
+          <li>Post-Quantum Cryptography Centre of Excellence, QNu Labs, Bengaluru</li>
+          <li>SPARQ 2026 Internship Mentor (university student selection and research supervision)</li>
+          <li>Security Evaluation &amp; PQC Integration Contributor (QVPN)</li>
+        </ul>
+
+        <p class="prev-note">
+          Previously, I served as Adjunct Faculty at Dr. SPM IIIT Naya Raipur (designing and delivering an
+          elective course on Post-Quantum Cryptography) and participated as a Working Group and Manufacturer
+          Forum member at the Telecommunication Engineering Centre (TEC), DoT, on Free Space QKD standards.
+        </p>
+
+        <p class="office-line"><strong>Location:</strong> QNu Labs Pvt. Ltd., Bengaluru, Karnataka</p>
+
+        <blockquote class="quote-box">
+          “Security endures when mathematical rigor meets careful engineering.”
+          <span class="quote-cite">— Personal note</span>
+        </blockquote>
+
+        <h2>Working with Me</h2>
+        <p>
+          <strong>For interns and students:</strong> Please check current calls for the SPARQ internship
+          cohort and include a concise summary of your background in cryptography, algorithms, or embedded
+          systems before requesting a meeting.
+        </p>
+        <p>
+          <strong>For academic &amp; standards collaborators:</strong> Email is the best way to share preprints,
+          benchmarking notes, or workshop invitations.
+        </p>
+
+        <h2>Contact</h2>
+        <p class="note-small">
+          Email is the channel I check most consistently; please include clear context and relevant links in
+          your first message.
+        </p>
+        <p>
+          The best way to reach me is by email (replace <code>amit@example.com</code> with your preferred
+          address in <code>index.html</code>). Messaging apps and social DMs are easy to miss, so please use
+          email for research or review matters.
+        </p>
+
+        <h2>Education &amp; Background</h2>
+        <ul class="std-list">
+          <li>Post-Quantum Cryptography &amp; Applied Cryptanalysis — Research &amp; Systems Practice</li>
+          <li>Consultancy &amp; Evaluation — Classic McEliece, NewHope, and Side-Channel Protection (C-DOT)</li>
+        </ul>
+
+        <h2>Research Interests</h2>
+        <ul class="std-list">
+          <li>Post-Quantum Cryptography (PQC) and Lattice-Based Cryptography</li>
+          <li>ML-KEM (CRYSTALS-Kyber) and ML-DSA (CRYSTALS-Dilithium) implementations &amp; side-channel resistance</li>
+          <li>Fully Homomorphic Encryption (FHE), symmetric cryptanalysis, and CBOM / PQC migration</li>
+        </ul>
+
+        <h2>Organization and Service</h2>
+        <ul class="std-list">
+          <li>Working Group &amp; Manufacturer Forum Member, Free Space QKD Standards — TEC, Dept. of Telecommunications</li>
+          <li>Adjunct Faculty &amp; Curriculum Contributor — Dr. SPM IIIT Naya Raipur</li>
+          <li>Peer Review &amp; Workshops — Cryptology conferences and academic workshops (e.g., Indocrypt, ASK)</li>
+        </ul>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="tab-research" class="tab-panel">
+        <h2>Research</h2>
+        <ul class="std-list">
+          <li><strong>Lattice-Based PQC:</strong> Microcontroller implementations, optimization, and side-channel evaluation of ML-KEM and ML-DSA.</li>
+          <li><strong>Cryptographic Migration &amp; Inventory:</strong> Cryptography Bills of Materials (CBOM), discovery tooling, and quantum-safe chain of custody.</li>
+          <li><strong>Homomorphic &amp; Symmetric Cryptography:</strong> FHE explorations and cryptanalysis studies.</li>
+        </ul>
+      </section>
+
+      <!-- TEACHING -->
+      <section id="tab-teaching" class="tab-panel">
+        <h2>Teaching</h2>
+        <ul class="std-list">
+          <li><strong>Post-Quantum Cryptography (Elective &amp; Labs):</strong> Course design, lectures, and hands-on lab sessions at Dr. SPM IIIT Naya Raipur.</li>
+          <li><strong>Invited Talks &amp; Curriculum Feedback:</strong> Undergraduate quantum technology programme consultations and academic workshops.</li>
+        </ul>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="tab-students" class="tab-panel">
+        <h2>Students &amp; Mentorship</h2>
+        <ul class="std-list">
+          <li><strong>SPARQ Cohort Mentorship:</strong> Recruiting, selecting, and mentoring university interns on PQC engineering and evaluation tasks.</li>
+        </ul>
+      </section>
+
+      <!-- SERVICE -->
+      <section id="tab-service" class="tab-panel">
+        <h2>Service &amp; Standards</h2>
+        <ul class="std-list">
+          <li><strong>TEC (DoT):</strong> Working Group and Manufacturer Forum participation for Free Space QKD standards.</li>
+          <li><strong>R&amp;D Proposals &amp; Advisory:</strong> Technical drafting support and peer review across cryptography venues.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
   <script>
-    (function () {
-      const htmlEl = document.documentElement;
-      const toggleBtn = document.getElementById('theme-toggle');
-      const themeLabel = document.getElementById('theme-label');
-
-      // Apply saved preference if available, otherwise default to dark
-      try {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'light') {
-          htmlEl.classList.remove('dark');
-        } else {
-          htmlEl.classList.add('dark');
-        }
-      } catch (e) {
-        // Fallback silently if localStorage is unavailable
-      }
-
-      function updateLabel() {
-        const isDark = htmlEl.classList.contains('dark');
-        themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-      }
-
-      updateLabel();
-
-      toggleBtn.addEventListener('click', function () {
-        htmlEl.classList.toggle('dark');
-        const isDark = htmlEl.classList.contains('dark');
-        try {
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        } catch (e) {
-          // Ignore storage errors
-        }
-        updateLabel();
+    function showTab(name) {
+      document.querySelectorAll('.tab-panel').forEach((el) => {
+        el.classList.toggle('active', el.id === 'tab-' + name);
       });
-    })();
+      document.querySelectorAll('nav button').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   </script>
 </body>
 </html>
