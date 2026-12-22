@@ -141,12 +141,6 @@
       line-height: 1.25;
       margin-bottom: 1rem;
     }
-    .affil-list {
-      list-style: disc;
-      padding-left: 1.35rem;
-      margin-bottom: 1.25rem;
-    }
-    .affil-list li { margin-bottom: 0.4rem; }
     .prev-note {
       color: var(--muted);
       margin-bottom: 1rem;
@@ -155,22 +149,6 @@
       font-size: 0.95rem;
       margin-bottom: 1.5rem;
     }
-    .quote-box {
-      background: var(--panel);
-      border-left: 3px solid var(--muted);
-      padding: 0.85rem 1.1rem;
-      margin: 1.25rem 0 2rem;
-      font-style: italic;
-      color: var(--text);
-    }
-    .quote-cite {
-      display: block;
-      font-style: normal;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
-    }
-
     h2 {
       font-size: 1.35rem;
       margin: 2rem 0 0.75rem;
@@ -183,7 +161,7 @@
       padding-left: 1.35rem;
       margin-bottom: 1.25rem;
     }
-    ul.std-list li { margin-bottom: 0.45rem; }
+    ul.std-list li { margin-bottom: 0.55rem; }
     .note-small {
       font-size: 0.88rem;
       color: var(--muted);
@@ -210,10 +188,10 @@
       <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
       <nav aria-label="Primary">
         <button type="button" class="active" data-tab="home" onclick="showTab('home')">Home</button>
+        <button type="button" data-tab="cv" onclick="showTab('cv')">CV</button>
         <button type="button" data-tab="research" onclick="showTab('research')">Research</button>
-        <button type="button" data-tab="teaching" onclick="showTab="teaching"" onclick="showTab('teaching')">Teaching</button>
-        <button type="button" data-tab="students" onclick="showTab('students')">Students</button>
-        <button type="button" data-tab="service" onclick="showTab('service')">Service</button>
+        <button type="button" data-tab="teaching" onclick="showTab('teaching')">Teaching</button>
+        <button type="button" data-tab="activities" onclick="showTab('activities')">Activities</button>
       </nav>
     </div>
   </header>
@@ -222,16 +200,16 @@
     <aside>
       <div class="avatar-placeholder" aria-hidden="true">AKC</div>
       <div class="sidebar-name">Amit Kumar Chauhan</div>
-      <div class="sidebar-role">Senior Researcher, PQC Centre of Excellence, QNu Labs</div>
+      <div class="sidebar-role">Senior Research Associate, QNu Labs</div>
       <ul class="meta-list">
-        <li>Bengaluru, Karnataka</li>
-        <li>QNu Labs</li>
+        <li>Bangalore, India</li>
+        <li>Life Member, CRSI (S/0262)</li>
       </ul>
       <ul class="contact-links">
-        <li><a href="mailto:amit@example.com">Email</a></li>
-        <li><a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a href="mailto:akcindia.macs@gmail.com">Email (Personal)</a></li>
+        <li><a href="mailto:amit.c@qnulabs.com">Email (QNu Labs)</a></li>
         <li><a href="https://github.com/crypto-amit" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://sites.google.com/view/amitchauhan" target="_blank" rel="noopener">Google Site</a></li>
       </ul>
     </aside>
 
@@ -239,103 +217,81 @@
       <!-- HOME -->
       <section id="tab-home" class="tab-panel active">
         <div class="native-name">अमित कुमार चौहान</div>
-        <h1>Senior Researcher, Post-Quantum Cryptography Centre of Excellence, QNu Labs</h1>
+        <h1>Senior Research Associate, QNu Labs, Bangalore</h1>
 
-        <ul class="affil-list">
-          <li>Post-Quantum Cryptography Centre of Excellence, QNu Labs, Bengaluru</li>
-          <li>SPARQ 2026 Internship Mentor (university student selection and research supervision)</li>
-          <li>Security Evaluation &amp; PQC Integration Contributor (QVPN)</li>
-        </ul>
-
+        <h2>Biography</h2>
+        <p>
+          I am currently working as a Senior Research Associate at QNu Labs Pvt. Ltd., Bangalore.
+          Previously, I worked as a Research Engineer in the Post-Quantum Cryptography (PQC) group at the
+          Centre for Development of Telematics (C-DOT), New Delhi.
+        </p>
         <p class="prev-note">
-          Previously, I served as Adjunct Faculty at Dr. SPM IIIT Naya Raipur (designing and delivering an
-          elective course on Post-Quantum Cryptography) and participated as a Working Group and Manufacturer
-          Forum member at the Telecommunication Engineering Centre (TEC), DoT, on Free Space QKD standards.
-        </p>
-
-        <p class="office-line"><strong>Location:</strong> QNu Labs Pvt. Ltd., Bengaluru, Karnataka</p>
-
-        <blockquote class="quote-box">
-          “Security endures when mathematical rigor meets careful engineering.”
-          <span class="quote-cite">— Personal note</span>
-        </blockquote>
-
-        <h2>Working with Me</h2>
-        <p>
-          <strong>For interns and students:</strong> Please check current calls for the SPARQ internship
-          cohort and include a concise summary of your background in cryptography, algorithms, or embedded
-          systems before requesting a meeting.
+          I earned my Ph.D. in Cryptography from the Department of Computer Science and Engineering at
+          Indian Institute of Technology Ropar, where I was fortunate to have Prof. Somitra Kumar Sanadhya
+          as my advisor. Before that, I completed my M.Tech. in Computer Science from IIIT Delhi, where I
+          had the privilege of working with Dr. Donghoon Chang and was associated with the Cryptology
+          Research Group at IIIT Delhi.
         </p>
         <p>
-          <strong>For academic &amp; standards collaborators:</strong> Email is the best way to share preprints,
-          benchmarking notes, or workshop invitations.
+          I am a life member (membership id: <strong>S/0262</strong>) of the Cryptology Research Society
+          of India.
         </p>
-
-        <h2>Contact</h2>
-        <p class="note-small">
-          Email is the channel I check most consistently; please include clear context and relevant links in
-          your first message.
-        </p>
-        <p>
-          The best way to reach me is by email (replace <code>amit@example.com</code> with your preferred
-          address in <code>index.html</code>). Messaging apps and social DMs are easy to miss, so please use
-          email for research or review matters.
-        </p>
-
-        <h2>Education &amp; Background</h2>
-        <ul class="std-list">
-          <li>Post-Quantum Cryptography &amp; Applied Cryptanalysis — Research &amp; Systems Practice</li>
-          <li>Consultancy &amp; Evaluation — Classic McEliece, NewHope, and Side-Channel Protection (C-DOT)</li>
-        </ul>
 
         <h2>Research Interests</h2>
+        <p>Post-Quantum Cryptography, Cryptanalysis, Quantum Computation.</p>
+
+        <h2>News</h2>
         <ul class="std-list">
-          <li>Post-Quantum Cryptography (PQC) and Lattice-Based Cryptography</li>
-          <li>ML-KEM (CRYSTALS-Kyber) and ML-DSA (CRYSTALS-Dilithium) implementations &amp; side-channel resistance</li>
-          <li>Fully Homomorphic Encryption (FHE), symmetric cryptanalysis, and CBOM / PQC migration</li>
+          <li><strong>November 2026:</strong> Our work on “Post-quantum Security of Key Alternating Feistel Ciphers” was accepted at ASIACRYPT 2025.</li>
+          <li><strong>April 13, 2022:</strong> Successfully defended my PhD thesis entitled “Post-quantum security of symmetric-key cryptosystems.”</li>
+          <li><strong>Mar 2021:</strong> Our work on “PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber” was accepted in <em>IEEE Trans. on Parallel Dist. Systems</em> 2021.</li>
+          <li><strong>Feb 2021:</strong> Our work on “Quantum collision attacks on double-block-length hash functions” was accepted in <em>IACR-ToSC</em> 2021.</li>
+          <li><strong>Dec 2017:</strong> Our work on “Revocable IBE from rank-metric codes” was accepted at CT-RSA 2018.</li>
         </ul>
 
-        <h2>Organization and Service</h2>
+        <h2>Contact Details</h2>
+        <p class="office-line">
+          <strong>Office:</strong> 406-408, QNu Labs, Baani The Address, Golf Course Road, Sector 56, Gurgaon, Haryana-122011
+        </p>
+        <p class="note-small">
+          Email: <code>akcindia [dot] macs [at] gmail [dot] com</code>; <code>amit [dot] c [at] qnulabs [dot] com</code>
+        </p>
+      </section>
+
+      <!-- CV -->
+      <section id="tab-cv" class="tab-panel">
+        <h2>Education &amp; Experience</h2>
         <ul class="std-list">
-          <li>Working Group &amp; Manufacturer Forum Member, Free Space QKD Standards — TEC, Dept. of Telecommunications</li>
-          <li>Adjunct Faculty &amp; Curriculum Contributor — Dr. SPM IIIT Naya Raipur</li>
-          <li>Peer Review &amp; Workshops — Cryptology conferences and academic workshops (e.g., Indocrypt, ASK)</li>
+          <li><strong>Senior Research Associate</strong> — QNu Labs Pvt. Ltd., Bangalore</li>
+          <li><strong>Research Engineer (PQC Group)</strong> — Centre for Development of Telematics (C-DOT), New Delhi</li>
+          <li><strong>Ph.D. in Cryptography</strong> — Dept. of CSE, IIT Ropar (Advisor: Prof. Somitra Kumar Sanadhya; thesis defended April 13, 2022)</li>
+          <li><strong>M.Tech. in Computer Science</strong> — IIIT Delhi (Cryptology Research Group; worked with Dr. Donghoon Chang)</li>
         </ul>
       </section>
 
       <!-- RESEARCH -->
       <section id="tab-research" class="tab-panel">
-        <h2>Research</h2>
+        <h2>Selected Publications &amp; Milestones</h2>
         <ul class="std-list">
-          <li><strong>Lattice-Based PQC:</strong> Microcontroller implementations, optimization, and side-channel evaluation of ML-KEM and ML-DSA.</li>
-          <li><strong>Cryptographic Migration &amp; Inventory:</strong> Cryptography Bills of Materials (CBOM), discovery tooling, and quantum-safe chain of custody.</li>
-          <li><strong>Homomorphic &amp; Symmetric Cryptography:</strong> FHE explorations and cryptanalysis studies.</li>
+          <li>“Post-quantum Security of Key Alternating Feistel Ciphers” — ASIACRYPT 2025</li>
+          <li>“Post-quantum security of symmetric-key cryptosystems” — Ph.D. Thesis, IIT Ropar (2022)</li>
+          <li>“PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber” — <em>IEEE TPDS</em> (2021)</li>
+          <li>“Quantum collision attacks on double-block-length hash functions” — <em>IACR-ToSC</em> (2021)</li>
+          <li>“Revocable IBE from rank-metric codes” — CT-RSA 2018</li>
         </ul>
       </section>
 
       <!-- TEACHING -->
       <section id="tab-teaching" class="tab-panel">
         <h2>Teaching</h2>
-        <ul class="std-list">
-          <li><strong>Post-Quantum Cryptography (Elective &amp; Labs):</strong> Course design, lectures, and hands-on lab sessions at Dr. SPM IIIT Naya Raipur.</li>
-          <li><strong>Invited Talks &amp; Curriculum Feedback:</strong> Undergraduate quantum technology programme consultations and academic workshops.</li>
-        </ul>
+        <p>Add your courses, lectures, and lab notes from your Google Site Teaching tab here.</p>
       </section>
 
-      <!-- STUDENTS -->
-      <section id="tab-students" class="tab-panel">
-        <h2>Students &amp; Mentorship</h2>
+      <!-- ACTIVITIES -->
+      <section id="tab-activities" class="tab-panel">
+        <h2>Activities &amp; Memberships</h2>
         <ul class="std-list">
-          <li><strong>SPARQ Cohort Mentorship:</strong> Recruiting, selecting, and mentoring university interns on PQC engineering and evaluation tasks.</li>
-        </ul>
-      </section>
-
-      <!-- SERVICE -->
-      <section id="tab-service" class="tab-panel">
-        <h2>Service &amp; Standards</h2>
-        <ul class="std-list">
-          <li><strong>TEC (DoT):</strong> Working Group and Manufacturer Forum participation for Free Space QKD standards.</li>
-          <li><strong>R&amp;D Proposals &amp; Advisory:</strong> Technical drafting support and peer review across cryptography venues.</li>
+          <li>Life Member, Cryptology Research Society of India (Membership ID: S/0262)</li>
         </ul>
       </section>
     </main>
