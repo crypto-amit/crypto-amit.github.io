@@ -91,12 +91,6 @@ main{min-width:0}
   hyphens:auto;
 }
 
-/* Home KPI / Snapshot strip */
-.snapshot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.1rem 0 1.85rem}
-.snapshot-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem;box-shadow:0 3px 12px rgba(18,43,59,.03)}
-.snapshot-val{font-family:"JetBrains Mono",monospace;font-size:1.15rem;font-weight:600;color:var(--teal-dark);line-height:1.2}
-.snapshot-label{font-size:.84rem;color:var(--muted);margin-top:.2rem}
-
 /* Topic chips */
 .topic-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.5rem}
 .topic-tag{display:inline-flex;align-items:center;padding:.34rem .72rem;border-radius:999px;background:var(--surface-soft);border:1px solid var(--border);font-size:.87rem;font-weight:500;color:var(--text)}
@@ -160,7 +154,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
   .profile-rail{position:static}
   .avatar{width:165px;height:165px}
   .news-item{grid-template-columns:1fr}
-  .snapshot-grid,.course-grid{grid-template-columns:1fr}
+  .course-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   .topnav-inner{flex-wrap:wrap;gap:.3rem .75rem;padding:.5rem 1rem}
@@ -242,26 +236,11 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           <h2 class="about-heading">About me</h2>
           <div class="about-prose">
             <p>
-              I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, translating formal cryptanalysis into resilient production systems. Holding a Ph.D. in Computer Science from <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">IIT Ropar</a> on the post-quantum security of symmetric-key primitives, my work bridges rigorous attack modeling, cryptographic engineering, standards migration, and side-channel protection.
+              I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, translating formal cryptanalysis into resilient production systems. I earned my Ph.D. in Computer Science from <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">IIT Ropar</a> with a dissertation on the post-quantum security of symmetric-key cryptosystems, and my work bridges rigorous attack modeling, cryptographic engineering, standards migration, and side-channel protection.
             </p>
             <p>
               Previously, I worked as a Research Engineer in the PQC group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a> and as a Postdoctoral Fellow at IIT Jodhpur. Alongside industry R&amp;D, I contribute to academic mentorship and national readiness as a Co-Supervisor at NIT Durgapur, Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a>, and Guest Faculty at BICIT (BSF).
             </p>
-          </div>
-
-          <div class="snapshot-grid" aria-label="Career highlights">
-            <div class="snapshot-card">
-              <div class="snapshot-val">ASIACRYPT '25</div>
-              <div class="snapshot-label">Recent top-tier symmetric PQC paper</div>
-            </div>
-            <div class="snapshot-card">
-              <div class="snapshot-val">PQC &amp; QKD</div>
-              <div class="snapshot-label">Applied migration, PKI &amp; side-channels</div>
-            </div>
-            <div class="snapshot-card">
-              <div class="snapshot-val">18+ yrs</div>
-              <div class="snapshot-label">Research, systems &amp; teaching</div>
-            </div>
           </div>
         </div>
 
@@ -272,7 +251,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
             <span class="topic-tag" role="listitem">Quantum Cryptanalysis</span>
             <span class="topic-tag" role="listitem">PQC Migration &amp; PKI</span>
             <span class="topic-tag" role="listitem">Side-Channel Resilience</span>
-            <span class="topic-tag" role="listitem">Symmetric Primitives</span>
+            <span class="topic-tag" role="listitem">Privacy Enhancing Technologies</span>
             <span class="topic-tag" role="listitem">Formal Verification (Isabelle/HOL, Coq)</span>
           </div>
         </div>
