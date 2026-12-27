@@ -154,7 +154,7 @@ em{color:var(--teal-dark)}
         <nav aria-label="Primary" role="tablist">
           <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
           <button type="button" data-tab="publications" role="tab" aria-selected="false" onclick="showTab('publications')">Publications</button>
-          <button type="button" data-tab="posts" role="tab" aria-selected="false" onclick="showTab('posts')">Posts</button>
+          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs</button>
           <button type="button" data-tab="talks" role="tab" aria-selected="false" onclick="showTab('talks')">Talks &amp; Workshops</button>
           <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
           <button type="button" data-tab="contact" role="tab" aria-selected="false" onclick="showTab('contact')">Contact</button>
@@ -401,7 +401,7 @@ em{color:var(--teal-dark)}
       </section>
 
       <!-- BLOGS -->
-      <section id="tab-posts" class="tab-panel" role="tabpanel">
+      <section id="tab-blogs" class="tab-panel" role="tabpanel">
         <h2>Blogs</h2>
         <ul class="std-list">
           <li><strong>January 2027 (Upcoming):</strong> Attending <strong>IFIP WG 11.9 ICDF 2027</strong> (Twenty-Third Annual International Conference on Digital Forensics), January 7–8, 2027, New Delhi.</li>
@@ -533,7 +533,7 @@ em{color:var(--teal-dark)}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const VALID_TABS = ['home', 'publications', 'posts', 'talks', 'teaching', 'contact'];
+    const VALID_TABS = ['home', 'publications', 'blogs', 'talks', 'teaching', 'contact'];
     let activePubCat = 'all';
 
     function showToast(msg) {
