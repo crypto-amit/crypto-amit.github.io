@@ -3,160 +3,367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amit Kumar Chauhan</title>
+  <meta name="description" content="Academic and research profile of Amit Kumar Chauhan, working in post-quantum cryptography, cryptographic engineering, and side-channel security." />
+  <meta name="theme-color" content="#f4f7fb" />
+  <title>Amit Kumar Chauhan | Cryptography Researcher</title>
   <style>
-    :root {
-      --bg: #ffffff;
-      --text: #222629;
-      --muted: #5f666d;
-      --border: #e5e7eb;
-      --panel: #f8f9fa;
-      --link: #1d4ed8;
-      --link-hover: #0f349c;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      font-size: 16px;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { color: var(--link-hover); text-decoration: underline; }
 
-    /* Top navigation bar */
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fc;
+      --text: #172033;
+      --muted: #647087;
+      --border: #e5eaf2;
+      --accent: #635bdb;
+      --accent-dark: #4942b5;
+      --accent-soft: #eeedff;
+      --teal: #0f9b91;
+      --shadow: 0 14px 40px rgba(24, 39, 75, .07);
+      --radius: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 88% 2%, rgba(99, 91, 219, .08), transparent 25rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { color: var(--teal); text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(99, 91, 219, .35);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
     .topnav {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, .86);
+      border-bottom: 1px solid rgba(229, 234, 242, .9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
     .topnav-inner {
-      max-width: 1080px;
+      max-width: 1220px;
+      min-height: 70px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: .65rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 54px;
-      gap: 1rem;
+      gap: 1.5rem;
     }
     .brand {
-      font-weight: 600;
       color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -.035em;
       white-space: nowrap;
     }
-    .brand:hover { text-decoration: none; }
+    .brand:hover { text-decoration: none; color: var(--accent-dark); }
     nav {
       display: flex;
-      gap: 1rem;
+      align-items: center;
+      justify-content: flex-end;
+      gap: .35rem;
       flex-wrap: wrap;
     }
     nav button {
-      background: none;
-      border: none;
-      font: inherit;
-      font-size: 0.95rem;
+      border: 0;
+      background: transparent;
       color: var(--muted);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
       cursor: pointer;
-      padding: 0.25rem 0.1rem;
-      border-bottom: 2px solid transparent;
+      padding: .58rem .9rem;
+      border-radius: 999px;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
     }
-    nav button.active,
-    nav button:hover {
-      color: var(--text);
-      border-bottom-color: var(--text);
+    nav button:hover { color: var(--accent-dark); background: var(--accent-soft); }
+    nav button.active {
+      color: #fff;
+      background: var(--text);
+      box-shadow: 0 5px 14px rgba(23, 32, 51, .15);
     }
 
-    /* Two-column academic layout */
     .container {
-      max-width: 1080px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
+      padding: 2.4rem 1.5rem 5rem;
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 2.75rem;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 2rem;
       align-items: start;
     }
 
-    /* Left sidebar */
     aside {
       position: sticky;
-      top: 76px;
+      top: 94px;
+      padding: 1.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
     .avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
+      width: 148px;
+      height: 148px;
+      border-radius: 28px;
       object-fit: cover;
       object-position: center 20%;
-      border: 1px solid var(--border);
       display: block;
-      margin-bottom: 1.1rem;
+      margin: 0 auto 1.25rem;
+      border: 5px solid #fff;
+      box-shadow: 0 0 0 1px var(--border), 0 12px 28px rgba(24, 39, 75, .12);
     }
     .sidebar-name {
       font-size: 1.35rem;
-      font-weight: 700;
+      font-weight: 800;
       line-height: 1.25;
-      margin-bottom: 0.35rem;
+      letter-spacing: -.04em;
+      margin-bottom: .45rem;
+      text-align: center;
     }
     .sidebar-role {
-      font-size: 0.95rem;
+      text-align: center;
       color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.55;
       margin-bottom: 1rem;
     }
-    .meta-list {
+    aside > .sidebar-name:nth-of-type(2) {
+      display: table;
+      margin: 0 auto 1rem;
+      padding: .35rem .75rem;
+      border-radius: 999px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      font-size: .76rem;
+      letter-spacing: .01em;
+      font-weight: 750;
+    }
+    .meta-list, .contact-links {
       list-style: none;
-      font-size: 0.92rem;
+      padding: 0;
+      margin: 0;
       color: var(--muted);
-      margin-bottom: 1.25rem;
+      font-size: .9rem;
     }
-    .meta-list li { margin-bottom: 0.35rem; }
-    .contact-links {
-      list-style: none;
-      font-size: 0.95rem;
-      border-top: 1px solid var(--border);
-      padding-top: 0.9rem;
-    }
-    .contact-links li { margin-bottom: 0.45rem; }
-
-    /* Main content */
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    h2 {
-      font-size: 1.35rem;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
+    .meta-list {
+      text-align: center;
+      padding-bottom: 1.1rem;
       border-bottom: 1px solid var(--border);
     }
-    h2:first-child { margin-top: 0; }
-    p { margin-bottom: 0.9rem; }
-    ul.std-list {
-      padding-left: 1.35rem;
-      margin-bottom: 1.25rem;
+    .contact-links { padding-top: 1rem; }
+    .contact-links li { margin: .25rem 0; }
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      padding: .45rem .65rem;
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 600;
+      transition: background .2s ease, color .2s ease;
     }
-    ul.std-list li { margin-bottom: 0.55rem; }
-    .note-small {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
+    .contact-links a::before {
+      content: "↗";
+      color: var(--accent);
+      margin-right: .65rem;
+      font-size: .95rem;
+    }
+    .contact-links a:hover {
+      text-decoration: none;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
     }
 
-    @media (max-width: 820px) {
+    main { min-width: 0; }
+    .tab-panel { display: none; animation: riseIn .35s ease both; }
+    .tab-panel.active { display: block; }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel > h2:first-child { margin-top: 0; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin: 2.25rem 0 1rem;
+      padding: 0 0 .75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.28rem;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -.035em;
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      flex: 0 0 5px;
+      height: 1.35rem;
+      border-radius: 5px;
+      background: linear-gradient(180deg, var(--accent), var(--teal));
+    }
+    p { margin: 0 0 1rem; }
+    ul.std-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.4rem;
+    }
+    ul.std-list > li {
+      position: relative;
+      margin: 0 0 .65rem;
+      padding: .85rem 1rem .85rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: 0 3px 12px rgba(24, 39, 75, .025);
+    }
+    ul.std-list > li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.05rem;
+      bottom: 1.05rem;
+      width: 3px;
+      border-radius: 4px;
+      background: #d8d5ff;
+    }
+    ul.std-list ul.std-list {
+      margin: .55rem 0 0;
+      padding-left: .75rem;
+    }
+    ul.std-list ul.std-list > li {
+      margin: .3rem 0;
+      padding: .2rem 0 .2rem .8rem;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      font-size: .94rem;
+    }
+    ul.std-list ul.std-list > li::before {
+      top: .75rem;
+      bottom: .75rem;
+      background: #b9e5df;
+    }
+    .note-small {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 500;
+    }
+    strong { color: #202b42; }
+    em { color: var(--accent-dark); }
+
+    /* Publications and longer lists remain readable and scannable. */
+    #tab-research > ul.std-list > li {
+      padding: 1rem 1.15rem;
+      line-height: 1.65;
+    }
+    #tab-research > ul.std-list > li strong {
+      display: inline-block;
+      margin-bottom: .15rem;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 900px) {
       .container {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+      aside { padding: 1.25rem; }
+      .avatar { width: 125px; height: 125px; }
+      .topnav-inner { padding-inline: 1rem; }
+    }
+    @media (max-width: 720px) {
+      .topnav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .5rem;
+        padding: .8rem 1rem .65rem;
+      }
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: .15rem;
+        scrollbar-width: thin;
+      }
+      nav button { flex: 0 0 auto; font-size: .85rem; }
+      /* Keep the profile panel in a left-hand column on smaller screens too. */
+      .container {
+        display: grid;
+        grid-template-columns: minmax(112px, 30%) minmax(0, 1fr);
+        gap: .85rem;
+        padding: 1.1rem .75rem 3rem;
+        align-items: start;
       }
       aside {
-        position: static;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 1.5rem;
+        position: sticky;
+        top: 112px;
+        width: auto;
+        display: block;
+        padding: .75rem .55rem;
+        min-width: 0;
       }
-      .avatar { width: 120px; height: 120px; }
+      .avatar {
+        width: min(100%, 104px);
+        height: auto;
+        aspect-ratio: 1;
+        margin: 0 auto .8rem;
+        border-radius: 20px;
+      }
+      .sidebar-name, .sidebar-role { text-align: center; overflow-wrap: anywhere; }
+      .sidebar-name { font-size: .95rem; margin: 0 0 .3rem; }
+      .sidebar-role { font-size: .76rem; line-height: 1.45; }
+      aside > .sidebar-name:nth-of-type(2) {
+        margin: .35rem auto .7rem;
+        padding: .3rem .4rem;
+        font-size: .62rem;
+        text-align: center;
+        white-space: normal;
+      }
+      .meta-list {
+        text-align: center;
+        font-size: .72rem;
+        overflow-wrap: anywhere;
+        padding-bottom: .65rem;
+      }
+      .contact-links { padding-top: .55rem; font-size: .75rem; }
+      .contact-links li { margin: .2rem 0; }
+      .contact-links a {
+        padding: .3rem .2rem;
+        font-size: .72rem;
+        overflow-wrap: anywhere;
+      }
+      .contact-links a::before { margin-right: .3rem; }
+      main { width: 100%; min-width: 0; }
+      main .std-list > li { padding: .7rem .7rem .7rem .85rem; overflow-wrap: anywhere; }
+      h2 { font-size: 1.08rem; }
+      h2 { margin-top: 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -164,11 +371,11 @@
   <header class="topnav">
     <div class="topnav-inner">
       <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
-      <nav aria-label="Primary">
-        <button type="button" class="active" data-tab="home" onclick="showTab('home')">Home</button>
-        <button type="button" data-tab="research" onclick="showTab('research')">Publications &amp; Talks</button>
-        <button type="button" data-tab="teaching" onclick="showTab('teaching')">Teaching</button>
-        <button type="button" data-tab="blogs" onclick="showTab('blogs')">Blogs / News</button>
+      <nav aria-label="Primary" role="tablist">
+        <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
+        <button type="button" data-tab="research" role="tab" aria-selected="false" onclick="showTab('research')">Publications &amp; Talks</button>
+        <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
+        <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs / News</button>
       </nav>
     </div>
   </header>
@@ -482,7 +689,9 @@
         el.classList.toggle('active', el.id === 'tab-' + name);
       });
       document.querySelectorAll('nav button').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === name);
+        const selected = btn.dataset.tab === name;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
