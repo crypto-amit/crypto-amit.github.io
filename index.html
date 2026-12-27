@@ -79,9 +79,17 @@ main{min-width:0}
 .tab-panel.active{display:block}
 @keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-.about-section,.interests-section,.education-section,.experience-section{margin-bottom:2rem}
+.about-section,.interests-section,.education-section,.experience-section,.blogs-section,.news-section{margin-bottom:2rem}
 .about-heading{margin:0 0 1.15rem;font-size:2.1rem;font-weight:500;letter-spacing:-.025em;color:var(--text)}
-.about-prose p{margin:0 0 1.15rem;font-size:1.02rem;line-height:1.68;color:var(--text)}
+.about-prose p{
+  margin:0 0 1.15rem;
+  font-size:1.02rem;
+  line-height:1.68;
+  color:var(--text);
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:auto;
+}
 
 .interests-list{margin:0;padding-left:1.35rem;color:var(--text)}
 .interests-list li{margin:.4rem 0;font-size:.99rem;line-height:1.55}
@@ -95,7 +103,7 @@ main{min-width:0}
 
 /* Secondary tabs & shared lists */
 h2{display:flex;align-items:center;gap:.65rem;margin:2rem 0 1rem;padding-bottom:.65rem;border-bottom:1px solid var(--border);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--text)}
-.tab-panel>h2:first-child,.about-section>h2:first-child,.interests-section>h2:first-child,.education-section>h2:first-child,.experience-section>h2:first-child{margin-top:0}
+.tab-panel>h2:first-child,.about-section>h2:first-child,.interests-section>h2:first-child,.education-section>h2:first-child,.experience-section>h2:first-child,.blogs-section>h2:first-child{margin-top:0}
 ul.std-list{list-style:none;padding:0;margin:0 0 1.4rem}
 ul.std-list>li{position:relative;margin:0 0 .7rem;padding:.95rem 1.15rem .95rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 12px rgba(18,43,59,.03)}
 ul.std-list>li::before{content:"";position:absolute;left:0;top:.95rem;bottom:.95rem;width:3px;border-radius:4px;background:var(--teal)}
@@ -143,6 +151,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
   nav::-webkit-scrollbar{display:none}
   nav button{flex:0 0 auto}
   .container{padding-left:1rem;padding-right:1rem}
+  .about-prose p{text-align:left;hyphens:none}
 }
 @media print{
   .topnav,.theme-toggle,.pub-toolbar,.pub-actions,.toast{display:none!important}
@@ -163,7 +172,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         <nav aria-label="Primary" role="tablist">
           <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
           <button type="button" data-tab="publications" role="tab" aria-selected="false" onclick="showTab('publications')">Publications</button>
-          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">News</button>
+          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs &amp; News</button>
           <button type="button" data-tab="talks" role="tab" aria-selected="false" onclick="showTab('talks')">Invited Talks</button>
           <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
           <button type="button" data-tab="contact" role="tab" aria-selected="false" onclick="showTab('contact')">Contact</button>
@@ -469,27 +478,52 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         </ul>
       </section>
 
-      <!-- NEWS -->
+      <!-- BLOGS & NEWS -->
       <section id="tab-blogs" class="tab-panel" role="tabpanel">
-        <h2>News</h2>
-        <ul class="news-list">
-          <li class="news-item">
-            <span class="news-date">Jan 2027</span>
-            <span class="news-body"><strong>Upcoming:</strong> Attending <strong>IFIP WG 11.9 ICDF 2027</strong> (Twenty-Third Annual International Conference on Digital Forensics), January 7–8, 2027, New Delhi.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Dec 2026</span>
-            <span class="news-body">Attended <strong>INDOCRYPT 2026</strong> (Dec 13–16) and <strong>SPACE 2026</strong> (Dec 16–19) in Bengaluru, India, and presented our paper “Distribution-Matched Codes for Fuzzy-PSI Fingerprint Authentication.”</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Nov 2026</span>
-            <span class="news-body">Consulted as an industry expert for curriculum feedback on the proposed B.Tech. in Electronics &amp; Communication Engineering (Quantum Technology) programme at SGT University, Gurugram.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">2025</span>
-            <span class="news-body">Co-authored <em>Post-Quantum Security of Key-Alternating Feistel Ciphers</em> at <strong>ASIACRYPT 2025</strong>.</span>
-          </li>
-        </ul>
+        <div class="blogs-section">
+          <h2>Blogs</h2>
+          <ul class="std-list">
+            <li><em>Blog posts coming soon.</em> Add links and notes on post-quantum cryptography, CBOMs, and side-channel engineering here.</li>
+          </ul>
+        </div>
+
+        <div class="news-section">
+          <h2>News</h2>
+          <ul class="news-list">
+            <li class="news-item">
+              <span class="news-date">Jan 2027</span>
+              <span class="news-body"><strong>Upcoming:</strong> Attending <strong>IFIP WG 11.9 ICDF 2027</strong> (Twenty-Third Annual International Conference on Digital Forensics), January 7–8, 2027, New Delhi.</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Dec 2026</span>
+              <span class="news-body">Attended <strong>INDOCRYPT 2026</strong> (Dec 13–16) and <strong>SPACE 2026</strong> (Dec 16–19) in Bengaluru, India, and presented our paper “Distribution-Matched Codes for Fuzzy-PSI Fingerprint Authentication.”</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Nov 2026</span>
+              <span class="news-body">Consulted as an industry expert for curriculum feedback on the proposed B.Tech. in Electronics &amp; Communication Engineering (Quantum Technology) programme at SGT University, Gurugram.</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Dec 2025</span>
+              <span class="news-body">Our work on “Post-quantum Security of Key-Alternating Feistel Ciphers” appeared at <strong>ASIACRYPT 2025</strong> (accepted Nov 2025).</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Apr 13, 2022</span>
+              <span class="news-body">Successfully defended my PhD thesis entitled “Post-quantum security of symmetric-key cryptosystems.”</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Mar 2021</span>
+              <span class="news-body">Our work on “PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber” was accepted in <em>IEEE Trans. on Parallel Dist. Systems</em> (published 2020/2021).</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Feb 2021</span>
+              <span class="news-body">Our work on “Quantum collision attacks on double-block-length hash functions” was accepted in <em>IACR-ToSC</em> 2021.</span>
+            </li>
+            <li class="news-item">
+              <span class="news-date">Dec 2017</span>
+              <span class="news-body">Our work on “Revocable IBE from rank-metric codes” was accepted at <strong>CT-RSA 2018</strong>.</span>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <!-- INVITED TALKS -->
