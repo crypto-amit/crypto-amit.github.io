@@ -80,9 +80,9 @@ main{min-width:0}
 @keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 .about-section,.interests-section,.education-section,.experience-section,.blogs-section,.news-section{margin-bottom:2rem}
-.about-heading{margin:0 0 1.15rem;font-size:2.05rem;font-weight:600;letter-spacing:-.025em;color:var(--text)}
+.about-heading{margin:0 0 .85rem;font-size:2.05rem;font-weight:600;letter-spacing:-.025em;color:var(--text)}
 .about-prose p{
-  margin:0 0 1.1rem;
+  margin:0 0 1.05rem;
   font-size:1.01rem;
   line-height:1.68;
   color:var(--text);
@@ -91,8 +91,15 @@ main{min-width:0}
   hyphens:auto;
 }
 
-.interests-list{margin:0;padding-left:1.35rem;color:var(--text)}
-.interests-list li{margin:.38rem 0;font-size:.98rem;line-height:1.55}
+/* Home KPI / Snapshot strip */
+.snapshot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.1rem 0 1.85rem}
+.snapshot-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem;box-shadow:0 3px 12px rgba(18,43,59,.03)}
+.snapshot-val{font-family:"JetBrains Mono",monospace;font-size:1.15rem;font-weight:600;color:var(--teal-dark);line-height:1.2}
+.snapshot-label{font-size:.84rem;color:var(--muted);margin-top:.2rem}
+
+/* Topic chips */
+.topic-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.5rem}
+.topic-tag{display:inline-flex;align-items:center;padding:.34rem .72rem;border-radius:999px;background:var(--surface-soft);border:1px solid var(--border);font-size:.87rem;font-weight:500;color:var(--text)}
 
 /* Concise Education block */
 .edu-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
@@ -112,6 +119,16 @@ ul.std-list ul.std-list{margin:.5rem 0 0;padding-left:.75rem}
 ul.std-list ul.std-list>li{margin:.25rem 0;padding:.15rem 0 .15rem .75rem;background:transparent;border:0;box-shadow:none;font-size:.94rem}
 ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
 .note-small{color:var(--muted);font-size:.84rem}
+
+/* Teaching course cards */
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0 0 1.4rem}
+.course-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.05rem .9rem 1.15rem;box-shadow:0 3px 12px rgba(18,43,59,.03)}
+.course-card::before{content:"";position:absolute;left:0;top:.85rem;bottom:.85rem;width:3px;border-radius:4px;background:var(--teal)}
+.course-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.3rem}
+.course-code{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;color:var(--badge-text);background:var(--badge-bg);padding:.14rem .5rem;border-radius:999px}
+.course-term{font-size:.8rem;color:var(--muted)}
+.course-title{font-weight:600;font-size:.96rem;color:var(--text);line-height:1.35}
+.course-inst{font-size:.86rem;color:var(--muted);margin-top:.2rem}
 
 .news-list{list-style:none;padding:0;margin:0 0 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .news-item{display:grid;grid-template-columns:128px minmax(0,1fr);gap:.25rem 1.25rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--border)}
@@ -143,6 +160,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
   .profile-rail{position:static}
   .avatar{width:165px;height:165px}
   .news-item{grid-template-columns:1fr}
+  .snapshot-grid,.course-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   .topnav-inner{flex-wrap:wrap;gap:.3rem .75rem;padding:.5rem 1rem}
@@ -230,17 +248,33 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
               Previously, I worked as a Research Engineer in the PQC group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a> and as a Postdoctoral Fellow at IIT Jodhpur. Alongside industry R&amp;D, I contribute to academic mentorship and national readiness as a Co-Supervisor at NIT Durgapur, Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a>, and Guest Faculty at BICIT (BSF).
             </p>
           </div>
+
+          <div class="snapshot-grid" aria-label="Career highlights">
+            <div class="snapshot-card">
+              <div class="snapshot-val">ASIACRYPT '25</div>
+              <div class="snapshot-label">Recent top-tier symmetric PQC paper</div>
+            </div>
+            <div class="snapshot-card">
+              <div class="snapshot-val">PQC &amp; QKD</div>
+              <div class="snapshot-label">Applied migration, PKI &amp; side-channels</div>
+            </div>
+            <div class="snapshot-card">
+              <div class="snapshot-val">18+ yrs</div>
+              <div class="snapshot-label">Research, systems &amp; teaching</div>
+            </div>
+          </div>
         </div>
 
         <div class="interests-section">
           <h2>Research &amp; Engineering Focus</h2>
-          <ul class="interests-list">
-            <li>Post-Quantum Cryptography &amp; Standards Migration</li>
-            <li>Quantum Computation &amp; Symmetric/Quantum Cryptanalysis</li>
-            <li>Security, Privacy &amp; Applied Protocol Engineering</li>
-            <li>Side-Channel Resilience &amp; Hardware/Software Tooling</li>
-            <li>Formal Verification (Isabelle/HOL, Coq)</li>
-          </ul>
+          <div class="topic-tags" role="list">
+            <span class="topic-tag" role="listitem">Post-Quantum Cryptography</span>
+            <span class="topic-tag" role="listitem">Quantum Cryptanalysis</span>
+            <span class="topic-tag" role="listitem">PQC Migration &amp; PKI</span>
+            <span class="topic-tag" role="listitem">Side-Channel Resilience</span>
+            <span class="topic-tag" role="listitem">Symmetric Primitives</span>
+            <span class="topic-tag" role="listitem">Formal Verification (Isabelle/HOL, Coq)</span>
+          </div>
         </div>
 
         <div class="education-section">
@@ -538,61 +572,73 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </li>
         </ul>
 
-        <h2>Courses</h2>
-        <ul class="std-list">
-          <li>Post-Quantum Cryptography: Theory and Applications (IIIT Naya Raipur)</li>
-        </ul>
+        <h2>Elective Course</h2>
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">PQC Elective</span><span class="course-term">Graduate</span></div>
+            <div class="course-title">Post-Quantum Cryptography: Theory and Applications</div>
+            <div class="course-inst">IIIT Naya Raipur</div>
+          </div>
+        </div>
 
-        <h2>Teaching Assistant</h2>
-        <ul class="std-list">
-          <li>
-            <strong>At IIT Ropar</strong>
-            <ul class="std-list">
-              <li>Winter 2020, 21, 22: Theory of Computation (CS306)</li>
-              <li>Monsoon 2020, 21: Data Structures and Algorithms (CS506)</li>
-              <li>Monsoon 2019: Applied Cryptography</li>
-              <li>Monsoon 2018: Algorithms (CSL-356)</li>
-              <li>Winter 2018, 19: Foundations of Computer Science (CSL-608)</li>
-            </ul>
-          </li>
-          <li>
-            <strong>At IIIT Delhi</strong>
-            <ul class="std-list">
-              <li>Monsoon 2017: Applied Cryptography (CSE-546)</li>
-              <li>Winter 2017: Theory of Modern Cryptography (CSE-524)</li>
-              <li>Winter 2015: Topics in Cryptanalysis (CSE-793)</li>
-              <li>Winter 2016: Elementary Number Theory (MTH-502)</li>
-              <li>Monsoon 2013, 14, 15, 16: Discrete Mathematics (CSE-121)</li>
-            </ul>
-          </li>
-        </ul>
+        <h2>Teaching Assistantship</h2>
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CS306</span><span class="course-term">Winter 2020–22</span></div>
+            <div class="course-title">Theory of Computation</div>
+            <div class="course-inst">IIT Ropar</div>
+          </div>
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CS506</span><span class="course-term">Monsoon 2020–21</span></div>
+            <div class="course-title">Data Structures and Algorithms</div>
+            <div class="course-inst">IIT Ropar</div>
+          </div>
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CSL-356</span><span class="course-term">Monsoon 2018–19</span></div>
+            <div class="course-title">Algorithms &amp; Applied Cryptography</div>
+            <div class="course-inst">IIT Ropar</div>
+          </div>
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CSL-608</span><span class="course-term">Winter 2018–19</span></div>
+            <div class="course-title">Foundations of Computer Science</div>
+            <div class="course-inst">IIT Ropar</div>
+          </div>
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CSE-546 / 524</span><span class="course-term">2017</span></div>
+            <div class="course-title">Applied &amp; Theory of Modern Cryptography</div>
+            <div class="course-inst">IIIT Delhi</div>
+          </div>
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CSE-793 / MTH-502</span><span class="course-term">2015–16</span></div>
+            <div class="course-title">Topics in Cryptanalysis &amp; Number Theory</div>
+            <div class="course-inst">IIIT Delhi</div>
+          </div>
+          <div class="course-card">
+            <div class="course-meta"><span class="course-code">CSE-121</span><span class="course-term">Monsoon 2013–16</span></div>
+            <div class="course-title">Discrete Mathematics</div>
+            <div class="course-inst">IIIT Delhi</div>
+          </div>
+        </div>
 
-        <h2>Instructor</h2>
+        <h2>Instructor (Mathematics)</h2>
         <ul class="std-list">
           <li>
-            <strong>At KCC ITM Greater Noida</strong>
+            <strong>KCC ITM Greater Noida (2010–2011)</strong>
             <ul class="std-list">
-              <li>Monsoon 2011: Engineering Mathematics-I (Calculus, Linear Algebra), B.Tech. 1st semester.</li>
-              <li>Monsoon 2011: Business Statistics, MBA 1st semester.</li>
-              <li>Winter 2011: Operations Research, MBA 2nd semester.</li>
-              <li>Winter 2011: Engineering Mathematics-II (Differential Equations), B.Tech. 2nd semester.</li>
-              <li>Monsoon 2010: Engineering Mathematics-III (Complex Analysis, Numerical Techniques), B.Tech. 3rd semester.</li>
+              <li>B.Tech.: Engineering Mathematics-I (Calculus, Linear Algebra), II (Differential Equations), III (Complex Analysis, Numerical Techniques)</li>
+              <li>MBA: Business Statistics, Operations Research</li>
             </ul>
           </li>
           <li>
-            <strong>At NIET Greater Noida</strong>
+            <strong>NIET Greater Noida (2008–2010)</strong>
             <ul class="std-list">
-              <li>Winter 2010: Engineering Mathematics-II (Differential Equations), B.Tech. 2nd semester.</li>
-              <li>Winter 2010: Pharmaceutical Biostatistics (Calculus, Probability and Statistics), B.Pharma. 2nd semester.</li>
-              <li>Monsoon 2009: Engineering Mathematics-III (Complex Analysis, Numerical Techniques), B.Tech. 3rd semester.</li>
-              <li>Winter 2009: Numerical and Statistical Techniques, MCA 2nd semester.</li>
-              <li>Monsoon 2008: Engineering Mathematics-III (Complex Analysis, Numerical Techniques), B.Tech. 3rd semester.</li>
+              <li>B.Tech.: Engineering Mathematics-II &amp; III &bull; B.Pharma.: Pharmaceutical Biostatistics &bull; MCA: Numerical &amp; Statistical Techniques</li>
             </ul>
           </li>
         </ul>
 
         <p class="note-small">
-          <strong>Remark:</strong> Mathematics syllabi across B.Tech., MCA, and MBA programs covered Calculus, Linear Algebra, Complex Analysis, Numerical Analysis, Differential Equations, Laplace and Fourier Transforms, Operations Research, Probability, and Mathematical Statistics.
+          <strong>Syllabi scope:</strong> Calculus, Linear Algebra, Complex Analysis, Numerical Analysis, Differential Equations, Laplace &amp; Fourier Transforms, Operations Research, Probability, and Mathematical Statistics.
         </p>
       </section>
 
