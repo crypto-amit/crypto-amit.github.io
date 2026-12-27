@@ -79,23 +79,31 @@ main{min-width:0}
 .tab-panel.active{display:block}
 @keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-.about-section,.interests-section,.education-section,.experience-section{margin-bottom:2rem}
-.about-heading{margin:0 0 1.15rem;font-size:2.1rem;font-weight:500;letter-spacing:-.025em;color:var(--text)}
-.about-prose p{margin:0 0 1.15rem;font-size:1.02rem;line-height:1.68;color:var(--text)}
-
-.interests-list{margin:0;padding-left:1.35rem;color:var(--text)}
-.interests-list li{margin:.4rem 0;font-size:.99rem;line-height:1.55}
-
-.edu-list{list-style:none;margin:0;padding:0}
-.edu-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.15rem .65rem;margin-bottom:1rem;align-items:start}
-.edu-icon{color:var(--text);padding-top:.15rem}
-.edu-icon svg{width:20px;height:20px;fill:currentColor}
-.edu-degree{font-size:.98rem;font-weight:500;line-height:1.4;color:var(--text)}
-.edu-school{font-size:.9rem;color:var(--muted);line-height:1.35}
+/* Home */
+#tab-home>div{margin-bottom:2.6rem}
+#tab-home>div:last-child{margin-bottom:0}
+h2.about-heading{margin:0 0 .6rem;padding:0;border:0;font-size:2.1rem;font-weight:500;letter-spacing:-.025em}
+.about-lead{margin:0 0 1.15rem;font-size:1.25rem;line-height:1.5;color:var(--teal-dark);text-wrap:pretty}
+.about-prose p{margin:0 0 1rem;font-size:1.02rem;line-height:1.68;max-width:72ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.cta{padding:.55rem 1.1rem;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.92rem;font-weight:600}
+.cta:hover{border-color:var(--link);color:var(--link);text-decoration:none}
+.cta-main,html[data-theme="dark"] .cta-main:hover{background:#087d75;border-color:#087d75;color:#fff}
+.cta-main:hover{background:#066861;border-color:#066861;color:#fff}
+.h2-more{margin-left:auto;font-size:.86rem;font-weight:600;letter-spacing:0;white-space:nowrap}
+.interest-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem;margin:0;padding:0}
+.interest-tags li{padding:.38rem .8rem;border-radius:8px;background:var(--badge-bg);color:var(--badge-text);font-size:.92rem;font-weight:500}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:165px minmax(0,1fr);gap:.1rem 1.25rem;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.row:first-child{padding-top:0}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row-key{color:var(--muted);font-size:.88rem;line-height:1.6rem;font-variant-numeric:tabular-nums}
+.row-title{font-weight:600;line-height:1.6rem}
+.row-sub{color:var(--muted);font-size:.92rem;line-height:1.55}
 
 /* Secondary tabs & shared lists */
 h2{display:flex;align-items:center;gap:.65rem;margin:2rem 0 1rem;padding-bottom:.65rem;border-bottom:1px solid var(--border);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--text)}
-.tab-panel>h2:first-child,.about-section>h2:first-child,.interests-section>h2:first-child,.education-section>h2:first-child,.experience-section>h2:first-child{margin-top:0}
+.tab-panel>h2:first-child,#tab-home>div>h2:first-child{margin-top:0}
 ul.std-list{list-style:none;padding:0;margin:0 0 1.4rem}
 ul.std-list>li{position:relative;margin:0 0 .7rem;padding:.95rem 1.15rem .95rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 12px rgba(18,43,59,.03)}
 ul.std-list>li::before{content:"";position:absolute;left:0;top:.95rem;bottom:.95rem;width:3px;border-radius:4px;background:var(--teal)}
@@ -144,7 +152,17 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
   nav button{flex:0 0 auto}
   .container{padding-left:1rem;padding-right:1rem}
 }
+@media(max-width:600px){
+  .profile-rail{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:1.1rem;text-align:left}
+  .avatar{width:92px;height:92px;margin:0;grid-row:1/span 3}
+  .profile-name{font-size:1.4rem}
+  .profile-org{margin-bottom:0}
+  .icon-links{grid-column:1/-1;justify-content:flex-start;margin-top:.9rem}
+  .about-lead{font-size:1.12rem}
+  .row{grid-template-columns:1fr}
+}
 @media print{
+  .cta-row,.h2-more{display:none!important}
   .topnav,.theme-toggle,.pub-toolbar,.pub-actions,.toast{display:none!important}
   .container{display:block;padding:0}
   .profile-rail{position:static;text-align:left;margin-bottom:1.5rem}
@@ -163,7 +181,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         <nav aria-label="Primary" role="tablist">
           <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
           <button type="button" data-tab="publications" role="tab" aria-selected="false" onclick="showTab('publications')">Publications</button>
-          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">News</button>
+          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs &amp; News</button>
           <button type="button" data-tab="talks" role="tab" aria-selected="false" onclick="showTab('talks')">Invited Talks</button>
           <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
           <button type="button" data-tab="contact" role="tab" aria-selected="false" onclick="showTab('contact')">Contact</button>
@@ -211,19 +229,24 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       <section id="tab-home" class="tab-panel active" role="tabpanel">
         <div class="about-section">
           <h2 class="about-heading">About me</h2>
+          <p class="about-lead">I work on post-quantum cryptography, symmetric-key and quantum cryptanalysis, cryptographic engineering, and side-channel security.</p>
           <div class="about-prose">
             <p>
-              I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, working between Gurugram and Bengaluru, India. I earned my Ph.D. in Computer Science and Engineering from the <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology Ropar</a>, with a dissertation on the post-quantum security of symmetric-key cryptosystems. My work focuses on post-quantum cryptography, symmetric-key and quantum cryptanalysis, cryptographic engineering, and side-channel security.
+              I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, working between Gurugram and Bengaluru, India. I earned my Ph.D. in Computer Science and Engineering from the <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology Ropar</a>, with a dissertation on the post-quantum security of symmetric-key cryptosystems.
             </p>
             <p>
               Previously, I worked as a Research Engineer in the PQC group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a>, New Delhi, and as a Postdoctoral Fellow at IIT Jodhpur. Alongside research, I serve as a Co-Supervisor at NIT Durgapur, Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a>, and Guest Faculty with BICIT, BSF.
             </p>
           </div>
+          <div class="cta-row">
+            <a class="cta cta-main" href="#publications" onclick="showTab('publications'); return false;">View publications</a>
+            <a class="cta" href="#contact" onclick="showTab('contact'); return false;">Contact me</a>
+          </div>
         </div>
 
         <div class="interests-section">
           <h2>Research Interests</h2>
-          <ul class="interests-list">
+          <ul class="interest-tags">
             <li>Post-Quantum Cryptography</li>
             <li>Quantum Computation and Cryptanalysis</li>
             <li>Security &amp; Privacy Protocols</li>
@@ -233,35 +256,55 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </ul>
         </div>
 
-        <div class="education-section">
-          <h2>Education</h2>
-          <ul class="edu-list">
-            <li class="edu-item">
-              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+        <div class="news-section">
+          <h2>Recent News<a class="h2-more" href="#blogs" onclick="showTab('blogs'); return false;">All news</a></h2>
+          <ul class="rows">
+            <li class="row">
+              <span class="row-key">Jan 2027</span>
               <div>
-                <div class="edu-degree">Ph.D. in Computer Science, 2022</div>
-                <div class="edu-school">Indian Institute of Technology Ropar</div>
+                <div class="row-title">Attending IFIP WG 11.9 ICDF 2027</div>
+                <div class="row-sub">International Conference on Digital Forensics, January 7–8, New Delhi</div>
               </div>
             </li>
-            <li class="edu-item">
-              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+            <li class="row">
+              <span class="row-key">Dec 2026</span>
               <div>
-                <div class="edu-degree">M.Tech. in Computer Science, 2016</div>
-                <div class="edu-school">Indraprastha Institute of Information Technology (IIIT-D), Delhi</div>
+                <div class="row-title">Presented our paper at SPACE 2026, Bengaluru</div>
+                <div class="row-sub">“Distribution-Matched Codes for Fuzzy-PSI Fingerprint Authentication”</div>
               </div>
             </li>
-            <li class="edu-item">
-              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+            <li class="row">
+              <span class="row-key">Sep 2026</span>
               <div>
-                <div class="edu-degree">M.Sc. in Mathematics, 2006</div>
-                <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
+                <div class="row-title">Invited talk at the Telecom Regulatory Authority of India (TRAI)</div>
+                <div class="row-sub">“Building Quantum-Secure Communication Networks”</div>
               </div>
             </li>
-            <li class="edu-item">
-              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+          </ul>
+        </div>
+
+        <div class="selected-section">
+          <h2>Selected Publications<a class="h2-more" href="#publications" onclick="showTab('publications'); return false;">All publications</a></h2>
+          <ul class="rows">
+            <li class="row">
+              <span class="row-key">2025</span>
               <div>
-                <div class="edu-degree">B.Sc. in Physics, Mathematics, 2004</div>
-                <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
+                <div class="row-title"><a href="https://doi.org/10.1007/978-981-95-5018-0_15" target="_blank" rel="noopener">Post-Quantum Security of Key-Alternating Feistel Ciphers</a></div>
+                <div class="row-sub">ASIACRYPT 2025</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">2021</span>
+              <div>
+                <div class="row-title"><a href="https://doi.org/10.46586/tosc.v2021.i1.316-336" target="_blank" rel="noopener">Quantum Free-start Collision Attacks on Double Block Length Hash Functions</a></div>
+                <div class="row-sub">IACR Transactions on Symmetric Cryptology</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">2021</span>
+              <div>
+                <div class="row-title"><a href="https://doi.org/10.1109/TPDS.2020.3025691" target="_blank" rel="noopener">PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber</a></div>
+                <div class="row-sub">IEEE Transactions on Parallel Distributed Systems</div>
               </div>
             </li>
           </ul>
@@ -269,70 +312,142 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
 
         <div class="experience-section">
           <h2>Work Experience</h2>
-          <ul class="std-list">
-            <li>
-              <strong>Senior Research Associate</strong>
-              <ul class="std-list">
-                <li>PQC Centre of Excellence, QNu Labs Pvt. Ltd., Gurugram / Bengaluru</li>
-                <li>Co-Supervisor (ECE), NIT Durgapur &bull; Adjunct Faculty, IIIT Naya Raipur &bull; Guest Faculty, BICIT (BSF)</li>
-              </ul>
+          <ul class="rows">
+            <li class="row">
+              <span class="row-key">Present</span>
+              <div>
+                <div class="row-title">Senior Research Associate</div>
+                <div class="row-sub">PQC Centre of Excellence, QNu Labs Pvt. Ltd., Gurugram / Bengaluru</div>
+                <div class="row-sub">Co-Supervisor (ECE), NIT Durgapur &bull; Adjunct Faculty, IIIT Naya Raipur &bull; Guest Faculty, BICIT (BSF)</div>
+              </div>
             </li>
-            <li>
-              <strong>Research Engineer</strong>
-              <ul class="std-list">
-                <li>Centre for Development of Telematics (C-DOT), New Delhi</li>
-                <li>Nov 2022 – Jul 2023</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">Nov 2022 – Jul 2023</span>
+              <div>
+                <div class="row-title">Research Engineer</div>
+                <div class="row-sub">Centre for Development of Telematics (C-DOT), New Delhi</div>
+              </div>
             </li>
-            <li>
-              <strong>Postdoctoral Fellow</strong>
-              <ul class="std-list">
-                <li>Indian Institute of Technology Jodhpur, India</li>
-                <li>Apr 2022 – Oct 2022</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">Apr 2022 – Oct 2022</span>
+              <div>
+                <div class="row-title">Postdoctoral Fellow</div>
+                <div class="row-sub">Indian Institute of Technology Jodhpur</div>
+              </div>
             </li>
-            <li>
-              <strong>Research Assistant</strong>
-              <ul class="std-list">
-                <li>Indraprastha Institute of Information Technology Delhi (IIIT-D), India</li>
-                <li>Aug 2016 – Dec 2017</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">2018 – 2022</span>
+              <div>
+                <div class="row-title">Teaching Assistant (Ph.D.)</div>
+                <div class="row-sub">Indian Institute of Technology Ropar</div>
+                <div class="row-sub">Theory of Computation, Data Structures &amp; Algorithms, Applied Cryptography, Algorithms, Foundations of CS</div>
+              </div>
             </li>
-            <li>
-              <strong>Research Associate</strong>
-              <ul class="std-list">
-                <li>Indraprastha Institute of Information Technology Delhi (IIIT-D), India</li>
-                <li>Nov 2011 – Mar 2013</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">Aug 2016 – Dec 2017</span>
+              <div>
+                <div class="row-title">Research Assistant</div>
+                <div class="row-sub">Indraprastha Institute of Information Technology Delhi (IIIT-D)</div>
+              </div>
             </li>
-            <li>
-              <strong>Teaching Assistant (Ph.D. / M.Tech.)</strong>
-              <ul class="std-list">
-                <li>IIT Ropar (2018–2022): Theory of Computation, Data Structures &amp; Algorithms, Applied Cryptography, Algorithms, Foundations of CS</li>
-                <li>IIIT Delhi (2013–2017): Applied Cryptography, Theory of Modern Cryptography, Topics in Cryptanalysis, Elementary Number Theory, Discrete Mathematics</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">2013 – 2017</span>
+              <div>
+                <div class="row-title">Teaching Assistant (M.Tech.)</div>
+                <div class="row-sub">Indraprastha Institute of Information Technology Delhi (IIIT-D)</div>
+                <div class="row-sub">Applied Cryptography, Theory of Modern Cryptography, Topics in Cryptanalysis, Elementary Number Theory, Discrete Mathematics</div>
+              </div>
             </li>
-            <li>
-              <strong>Assistant Professor (Mathematics)</strong>
-              <ul class="std-list">
-                <li>KCC Institute of Technology and Management, Greater Noida</li>
-                <li>Aug 2010 – Nov 2011</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">Nov 2011 – Mar 2013</span>
+              <div>
+                <div class="row-title">Research Associate</div>
+                <div class="row-sub">Indraprastha Institute of Information Technology Delhi (IIIT-D)</div>
+              </div>
             </li>
-            <li>
-              <strong>Lecturer (Mathematics)</strong>
-              <ul class="std-list">
-                <li>Noida Institute of Engineering and Technology (NIET), Greater Noida</li>
-                <li>Aug 2008 – Aug 2010</li>
-              </ul>
+            <li class="row">
+              <span class="row-key">Aug 2010 – Nov 2011</span>
+              <div>
+                <div class="row-title">Assistant Professor (Mathematics)</div>
+                <div class="row-sub">KCC Institute of Technology and Management, Greater Noida</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">Aug 2008 – Aug 2010</span>
+              <div>
+                <div class="row-title">Lecturer (Mathematics)</div>
+                <div class="row-sub">Noida Institute of Engineering and Technology (NIET), Greater Noida</div>
+              </div>
             </li>
           </ul>
+        </div>
 
+        <div class="education-section">
+          <h2>Education</h2>
+          <ul class="rows">
+            <li class="row">
+              <span class="row-key">2022</span>
+              <div>
+                <div class="row-title">Ph.D. in Computer Science</div>
+                <div class="row-sub">Indian Institute of Technology Ropar</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">2016</span>
+              <div>
+                <div class="row-title">M.Tech. in Computer Science</div>
+                <div class="row-sub">Indraprastha Institute of Information Technology (IIIT-D), Delhi</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">2006</span>
+              <div>
+                <div class="row-title">M.Sc. in Mathematics</div>
+                <div class="row-sub">MJP Rohilkhand University, Bareilly</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">2004</span>
+              <div>
+                <div class="row-title">B.Sc. in Physics, Mathematics</div>
+                <div class="row-sub">MJP Rohilkhand University, Bareilly</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="services-section">
           <h2>Services &amp; Honors</h2>
-          <ul class="std-list">
-            <li><strong>Technical Skills</strong> — C, C++, Python, liboqs, OpenSSL, wolfSSL, PKI, TLS 1.3, IPsec/IKE, PKCS #11, Isabelle/HOL, Coq</li>
-            <li><strong>Advisory &amp; Reviewing</strong> — Industry expert for B.Tech. ECE (Quantum Technology) curriculum at SGT University (Nov 2026); Reviewer for IEEE TIFS; Sub-reviewer for Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</li>
-            <li><strong>Honors</strong> — CSIR-NET (JRF) in Mathematics (AIR 74, 2010); GATE in Mathematics (AIR 235, 2011); Life Member, CRSI (S/0262)</li>
+          <ul class="rows">
+            <li class="row">
+              <span class="row-key">Honors</span>
+              <div>
+                <div class="row-title">CSIR-NET (JRF) in Mathematics, AIR 74 (2010)</div>
+                <div class="row-sub">GATE in Mathematics, AIR 235 (2011)</div>
+                <div class="row-sub">Life Member, CRSI (S/0262)</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">Advisory</span>
+              <div>
+                <div class="row-title">Industry expert, B.Tech. ECE (Quantum Technology) curriculum</div>
+                <div class="row-sub">SGT University, Nov 2026</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">Reviewing</span>
+              <div>
+                <div class="row-title">Reviewer for IEEE TIFS</div>
+                <div class="row-sub">Sub-reviewer for Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</div>
+              </div>
+            </li>
+            <li class="row">
+              <span class="row-key">Technical skills</span>
+              <div>
+                <div class="row-title">C, C++, Python, Isabelle/HOL, Coq</div>
+                <div class="row-sub">liboqs, OpenSSL, wolfSSL, PKI, TLS 1.3, IPsec/IKE, PKCS #11</div>
+              </div>
+            </li>
           </ul>
         </div>
       </section>
@@ -469,8 +584,13 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         </ul>
       </section>
 
-      <!-- NEWS -->
+      <!-- BLOGS & NEWS -->
       <section id="tab-blogs" class="tab-panel" role="tabpanel">
+        <h2>Blogs</h2>
+        <ul class="std-list">
+          <li><em>Blog posts coming soon.</em> Add links and notes on post-quantum cryptography, CBOMs, and side-channel engineering here.</li>
+        </ul>
+
         <h2>News</h2>
         <ul class="news-list">
           <li class="news-item">
