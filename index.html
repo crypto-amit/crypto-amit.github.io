@@ -8,7 +8,8 @@
   <meta property="og:title" content="Amit Kumar Chauhan | Cryptography Researcher" />
   <meta property="og:description" content="Post-quantum cryptography, cryptographic engineering, side-channel security, publications, talks, and teaching." />
   <meta property="og:type" content="profile" />
-  <meta property="og:image" content="profile.jpg" />
+  <meta property="og:image" content="https://crypto-amit.github.io/profile.jpg" />
+  <meta property="og:url" content="https://crypto-amit.github.io/" />
   <title>Amit Kumar Chauhan | Cryptography Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -134,6 +135,15 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
   .avatar{width:165px;height:165px}
   .news-item{grid-template-columns:1fr}
 }
+@media(max-width:760px){
+  .topnav-inner{flex-wrap:wrap;gap:.3rem .75rem;padding:.5rem 1rem}
+  .nav-wrap{display:contents}
+  .theme-toggle{order:1}
+  nav{order:2;flex:1 0 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto}
+  .container{padding-left:1rem;padding-right:1rem}
+}
 @media print{
   .topnav,.theme-toggle,.pub-toolbar,.pub-actions,.toast{display:none!important}
   .container{display:block;padding:0}
@@ -153,7 +163,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         <nav aria-label="Primary" role="tablist">
           <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
           <button type="button" data-tab="publications" role="tab" aria-selected="false" onclick="showTab('publications')">Publications</button>
-          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs &amp; News</button>
+          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">News</button>
           <button type="button" data-tab="talks" role="tab" aria-selected="false" onclick="showTab('talks')">Invited Talks</button>
           <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
           <button type="button" data-tab="contact" role="tab" aria-selected="false" onclick="showTab('contact')">Contact</button>
@@ -189,7 +199,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </a>
         </li>
         <li>
-          <a href="https://eprint.iacr.org/" target="_blank" rel="noopener" title="IACR ePrint" aria-label="IACR ePrint">
+          <a href="https://eprint.iacr.org/search?q=Amit+Kumar+Chauhan" target="_blank" rel="noopener" title="IACR ePrint" aria-label="IACR ePrint">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM7 12h10v1.8H7V12zm0 4h10v1.8H7V16z"/></svg>
           </a>
         </li>
@@ -369,18 +379,18 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </li>
           <li data-cat="conference">
             <div class="pub-head"><strong>Square Attacks on Format-Preserving Encryption Schemes: FEA-1 and FEA-2</strong><span class="pub-year">2023</span></div>
-            Amit Kumar Chauhan, Abhishek Kumar and Somitra Sanadhya<br />
+            Amit Kumar Chauhan, Abhishek Kumar and Somitra Kumar Sanadhya<br />
             <em>SSS 2023</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/conference/sss" target="_blank" rel="noopener">Springer SSS</a>
+              <a class="pub-link" href="https://doi.org/10.1007/978-3-031-44274-2_43" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
           <li data-cat="conference">
             <div class="pub-head"><strong>Implementing Grover Oracle for Lightweight Block Ciphers under Depth Constraints</strong><span class="pub-year">2022</span></div>
-            Subodh Bijwe, Amit Kumar Chauhan and Somitra Sanadhya<br />
+            Subodh Bijwe, Amit Kumar Chauhan and Somitra Kumar Sanadhya<br />
             <em>ACISP 2022</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/conference/acisp" target="_blank" rel="noopener">Springer ACISP</a>
+              <a class="pub-link" href="https://doi.org/10.1007/978-3-031-22301-3_5" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
           <li data-cat="eprint">
@@ -393,10 +403,10 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </li>
           <li data-cat="journal">
             <div class="pub-head"><strong>Quantum Free-start Collision Attacks on Double Block Length Hash Functions</strong><span class="pub-year">2021</span></div>
-            Amit Kumar Chauhan, Abhishek Kumar and Somitra Sanadhya<br />
+            Amit Kumar Chauhan, Abhishek Kumar and Somitra Kumar Sanadhya<br />
             <em>IACR Transactions on Symmetric Cryptology (ToSC) 2021</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://tosc.iacr.org/" target="_blank" rel="noopener">IACR ToSC</a>
+              <a class="pub-link" href="https://doi.org/10.46586/tosc.v2021.i1.316-336" target="_blank" rel="noopener">IACR ToSC DOI</a>
             </div>
           </li>
           <li data-cat="journal">
@@ -410,34 +420,34 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </li>
           <li data-cat="conference">
             <div class="pub-head"><strong>Quantum Resource Estimates for Grover's Key Search on ARIA</strong><span class="pub-year">2020</span></div>
-            Amit Kumar Chauhan and Somitra Sanadhya<br />
+            Amit Kumar Chauhan and Somitra Kumar Sanadhya<br />
             <em>SPACE 2020</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/conference/space" target="_blank" rel="noopener">Springer SPACE</a>
+              <a class="pub-link" href="https://doi.org/10.1007/978-3-030-66626-2_13" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
           <li data-cat="conference">
             <div class="pub-head"><strong>Revocable Identity-based Encryption from Codes with Rank Metric</strong><span class="pub-year">2018</span></div>
-            Donghoon Chang, Amit Kumar Chauhan, Sandeep Kumar and Somitra Sanadhya<br />
+            Donghoon Chang, Amit Kumar Chauhan, Sandeep Kumar and Somitra Kumar Sanadhya<br />
             <em>CT-RSA 2018</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/conference/ctrsa" target="_blank" rel="noopener">Springer CT-RSA</a>
+              <a class="pub-link" href="https://doi.org/10.1007/978-3-319-76953-0_23" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
           <li data-cat="journal">
             <div class="pub-head"><strong>RCB: Leakage-Resilient Authenticated Encryption via Re-Keying</strong><span class="pub-year">2018</span></div>
-            Megha Agrawal, Tarun Bansal, Donghoon Chang, Amit Kumar Chauhan, Jinkeon Kang and Somitra Sanadhya<br />
+            Megha Agrawal, Tarun Bansal, Donghoon Chang, Amit Kumar Chauhan, Jinkeon Kang and Somitra Kumar Sanadhya<br />
             <em>Journal of Supercomputing 2018</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/journal/11227" target="_blank" rel="noopener">Springer Journal</a>
+              <a class="pub-link" href="https://doi.org/10.1007/s11227-016-1824-6" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
           <li data-cat="conference">
             <div class="pub-head"><strong>Exploiting the Leakage: Analysis of Some Authenticated Encryption Schemes</strong><span class="pub-year">2016</span></div>
-            Donghoon Chang, Amit Kumar Chauhan, Naina Gupta, Arpan Jati and Somitra Sanadhya<br />
+            Donghoon Chang, Amit Kumar Chauhan, Naina Gupta, Arpan Jati and Somitra Kumar Sanadhya<br />
             <em>SPACE 2016</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/conference/space" target="_blank" rel="noopener">Springer SPACE</a>
+              <a class="pub-link" href="https://doi.org/10.1007/978-3-319-49445-6_22" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
           <li data-cat="conference">
@@ -445,7 +455,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
             Donghoon Chang, Amit Kumar Chauhan, Muhammed Noufal K and Jinkeon Kang<br />
             <em>ICISC 2015</em>
             <div class="pub-actions">
-              <a class="pub-link" href="https://link.springer.com/conference/icisc" target="_blank" rel="noopener">Springer ICISC</a>
+              <a class="pub-link" href="https://doi.org/10.1007/978-3-319-30840-1_13" target="_blank" rel="noopener">Springer DOI</a>
             </div>
           </li>
         </ul>
@@ -454,21 +464,13 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         <ul class="std-list">
           <li>
             <div class="pub-head"><strong>Insider-Secure Signcryption with Multi-User Security from Discrete-Logarithm Assumptions</strong><span class="pub-year">Preprint</span></div>
-            Donghoon Chang, Amit Kumar Chauhan and Somitra Sanadhya
-            <div class="pub-actions">
-              <a class="pub-link" href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR ePrint Archive</a>
-            </div>
+            Donghoon Chang, Amit Kumar Chauhan and Somitra Kumar Sanadhya
           </li>
         </ul>
       </section>
 
-      <!-- BLOGS & NEWS -->
+      <!-- NEWS -->
       <section id="tab-blogs" class="tab-panel" role="tabpanel">
-        <h2>Blogs</h2>
-        <ul class="std-list">
-          <li><em>Blog posts coming soon.</em> Add links and notes on post-quantum cryptography, CBOMs, and side-channel engineering here.</li>
-        </ul>
-
         <h2>News</h2>
         <ul class="news-list">
           <li class="news-item">
@@ -489,7 +491,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </li>
           <li class="news-item">
             <span class="news-date">Apr 13, 2022</span>
-            <span class="news-body">Successfully defended my PhD thesis entitled “Post-quantum security of symmetric-key cryptosystems.”</span>
+            <span class="news-body">Successfully defended my Ph.D. thesis entitled “Post-quantum security of symmetric-key cryptosystems.”</span>
           </li>
           <li class="news-item">
             <span class="news-date">Mar 2021</span>
@@ -497,7 +499,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </li>
           <li class="news-item">
             <span class="news-date">Feb 2021</span>
-            <span class="news-body">Our work on “Quantum collision attacks on double-block-length hash functions” was accepted in <em>IACR-ToSC</em> 2021.</span>
+            <span class="news-body">Our work on “Quantum Free-start Collision Attacks on Double Block Length Hash Functions” was accepted in <em>IACR-ToSC</em> 2021.</span>
           </li>
           <li class="news-item">
             <span class="news-date">Dec 2017</span>
@@ -518,8 +520,8 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           <li><strong>Introduction to Cryptography, Threats, and Crypto-Agility.</strong> VBIT, Telangana. November 2025.</li>
           <li><strong>Quantum Algorithms and Applications to Cryptography.</strong> Faculty Development Programme, CHRIST University, Bangalore. December 2024.</li>
           <li><strong>Applications of Quantum Cryptography in Telecom.</strong> National Telecom Institute and Department of Telecommunications, Delhi. July 2024.</li>
-          <li><strong>CRYSTALS-Kyber: Lattice-Based Key Exchange.</strong> National Cryptology Workshop, MNIT Allahabad. July 2024.</li>
-          <li><strong>Lattice-Based KEM &amp; Signatures: Kyber and Dilithium.</strong> C-DoT, New Delhi. February 2021.</li>
+          <li><strong>CRYSTALS-Kyber: Lattice-Based Key Exchange.</strong> National Cryptology Workshop, MNNIT Allahabad. July 2024.</li>
+          <li><strong>Lattice-Based KEM &amp; Signatures: Kyber and Dilithium.</strong> C-DOT, New Delhi. February 2021.</li>
         </ul>
       </section>
 
@@ -600,7 +602,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
           </div>
         </div>
         <ul class="std-list">
-          <li><strong>Office Address:</strong> 406, QNu Labs, Baani The Address, Golf Course Road, Sector 56, Gurgaon, Haryana-122011</li>
+          <li><strong>Office Address:</strong> 406, QNu Labs, Baani The Address, Golf Course Road, Sector 56, Gurugram, Haryana-122011</li>
           <li><strong>GitHub:</strong> <a href="https://github.com/crypto-amit" target="_blank" rel="noopener">github.com/crypto-amit</a></li>
           <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/amitkrypt/" target="_blank" rel="noopener">linkedin.com/in/amitkrypt</a></li>
         </ul>
@@ -622,8 +624,22 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
     }
 
-    function copyText(text, label) {
-      navigator.clipboard?.writeText(text).then(() => showToast(label)).catch(() => showToast('Copy failed'));
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch {
+        // Clipboard API is missing (e.g. non-HTTPS page) or was refused
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+        showToast(ok ? label : 'Copy failed');
+      }
     }
 
     function showTab(name, updateHash = true) {
@@ -635,6 +651,8 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
         const selected = btn.dataset.tab === name;
         btn.classList.toggle('active', selected);
         btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        const bar = btn.parentElement;
+        if (selected) bar.scrollLeft = btn.offsetLeft - bar.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2;
       });
       if (updateHash && window.location.hash !== '#' + name) {
         history.replaceState(null, '', '#' + name);
@@ -644,15 +662,20 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       }
     }
 
+    // Storage can be blocked by the browser, so never let it break the page
+    function getSavedTheme() {
+      try { return localStorage.getItem('themeChoice'); } catch { return null; }
+    }
+
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
       document.getElementById('themeToggle').textContent = theme === 'dark' ? 'Light' : 'Dark';
-      localStorage.setItem('theme', theme);
     }
 
     function toggleTheme() {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme(next);
+      try { localStorage.setItem('themeChoice', next); } catch {}
     }
 
     function setPubFilter(cat, btn) {
@@ -683,8 +706,12 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       }
     });
 
-    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
+    // Follow the system setting until the visitor picks a theme
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    applyTheme(getSavedTheme() || (systemDark.matches ? 'dark' : 'light'));
+    systemDark.addEventListener('change', (e) => {
+      if (!getSavedTheme()) applyTheme(e.matches ? 'dark' : 'light');
+    });
 
     const initialHash = window.location.hash.replace('#', '');
     if (VALID_TABS.includes(initialHash)) showTab(initialHash, false);
