@@ -105,4 +105,561 @@ em{color:var(--teal-dark)}
 .pub-year{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
 .pub-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
 .pub-link,.chip-btn{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border);background:var(--surface-soft);color:var(--teal-dark);font:inherit;font-size:.78rem;font-weight:650;padding:.28rem .68rem;border-radius:8px;cursor:pointer;transition:.18s;text-decoration:none}
-.pub-link:hover,.chip-btn:hover{border-color:
+.pub-link:hover,.chip-btn:hover{border-color:var(--teal);background:var(--teal-soft);text-decoration:none}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-bottom:1.4rem}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.05rem 1.15rem;box-shadow:0 4px 14px rgba(18,43,59,.035)}
+.contact-card h3{margin:0 0 .35rem;font-size:.98rem;color:var(--text)}
+.contact-card p{margin:0;font-size:.92rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+
+/* Toast */
+.toast{position:fixed;right:1.25rem;bottom:1.25rem;z-index:40;background:#102a3b;color:#eef7f7;border:1px solid rgba(124,224,211,.35);padding:.65rem 1rem;border-radius:12px;font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:960px){
+  .container{grid-template-columns:250px minmax(0,1fr);gap:1.25rem}
+  aside{padding:1.25rem}.avatar{width:132px;height:132px}
+  .topnav-inner{padding-inline:1rem}
+}
+@media(max-width:860px){
+  .topnav-inner{align-items:flex-start;flex-direction:column;gap:.55rem;padding:.8rem 1rem .7rem}
+  .nav-wrap{width:100%;justify-content:space-between}
+  nav{flex:1 1 auto;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:thin}
+  nav button{flex:0 0 auto;font-size:.83rem}
+  .container{grid-template-columns:1fr;gap:1.25rem;padding:1.25rem 1rem 3.5rem}
+  aside{position:static;display:grid;grid-template-columns:96px minmax(0,1fr);gap:.35rem 1.1rem;align-items:center;padding:1.15rem}
+  .avatar{grid-row:1 / span 4;width:96px;height:96px;margin:0}
+  .sidebar-name,.sidebar-role,.meta-list{text-align:left}
+  .sidebar-name{font-size:1.15rem;margin:0}
+  aside>.sidebar-name:nth-of-type(2){display:inline-block;margin:.25rem 0;padding:.24rem .6rem;font-size:.72rem}
+  .meta-list{border-bottom:0;padding-bottom:0;font-size:.84rem}
+  .contact-links{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.35rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.14)}
+  .contact-links li{margin:0}
+  .news-item{grid-template-columns:1fr;gap:.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  .topnav,.theme-toggle,.pub-toolbar,.pub-actions,.toast{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .container{display:block;padding:0}
+  aside{position:static;background:#fff;color:#000;border:0;box-shadow:none;padding:0 0 1rem}
+  .tab-panel{display:block!important;page-break-after:always}
+  .tab-panel:last-child{page-break-after:auto}
+  ul.std-list>li{box-shadow:none;break-inside:avoid}
+}
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
+      <div class="nav-wrap">
+        <nav aria-label="Primary" role="tablist">
+          <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
+          <button type="button" data-tab="publications" role="tab" aria-selected="false" onclick="showTab('publications')">Publications</button>
+          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs &amp; News</button>
+          <button type="button" data-tab="talks" role="tab" aria-selected="false" onclick="showTab('talks')">Invited Talks</button>
+          <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
+          <button type="button" data-tab="contact" role="tab" aria-selected="false" onclick="showTab('contact')">Contact</button>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <img class="avatar" src="profile.jpg" alt="Amit Kumar Chauhan" />
+      <div class="sidebar-name">Amit Kumar Chauhan</div>
+      <div class="sidebar-role">Senior Researcher, QNu Labs</div>
+      <div class="sidebar-name">Post-Quantum Cryptography</div>
+      <ul class="meta-list">
+        <li>Gurugram/Bangalore, India</li>
+      </ul>
+      <ul class="contact-links">
+        <li>
+          <a href="mailto:amit.c@qnulabs.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+            Email (QNu Labs)
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/crypto-amit" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/amitkrypt/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main>
+      <!-- HOME -->
+      <section id="tab-home" class="tab-panel active" role="tabpanel">
+        <h2>Biography</h2>
+        <ul class="std-list">
+          <li>
+            Senior Research Associate, PQC Centre of Excellence, <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, Bangalore
+            <ul class="std-list">
+              <li>Co-Supervisor, Department of ECE, <a href="https://nitdgp.ac.in/" target="_blank" rel="noopener">NIT Durgapur</a></li>
+              <li>Guest Faculty with BICIT, BSF</li>
+              <li>Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a></li>
+              <li>Life Member, Cryptology Research Society of India (Membership ID: S/0262)</li>
+            </ul>
+          </li>
+          <li>
+            Previously, I worked as a Research Engineer in the Post-Quantum Cryptography (PQC) group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a>, New Delhi.
+          </li>
+          <li>
+            <strong>Office:</strong> 406, QNu Labs, Baani The Address, Golf Course Road, Sector 56, Gurgaon, Haryana-122011
+          </li>
+        </ul>
+
+        <h2>Education</h2>
+        <ul class="std-list">
+          <li>Ph. D. (2022) <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology, Ropar</a></li>
+          <li>M.Tech. (2016) <a href="https://iiitd.ac.in/" target="_blank" rel="noopener">Indraprastha Institute of Information Technology (IIIT-D), Delhi</a></li>
+          <li>M.Sc. (2006) <a href="http://www.mjpru.ac.in/" target="_blank" rel="noopener">MJP Rohilkhand University, Bareilly, UP</a></li>
+          <li>B.Sc. (2006) <a href="http://www.mjpru.ac.in/" target="_blank" rel="noopener">MJP Rohilkhand University, Bareilly, UP</a></li>
+        </ul>
+
+        <h2>Research Interests</h2>
+        <ul class="std-list">
+          <li>Post-Quantum Cryptography, Security and Privacy.</li>
+          <li>Cryptographic Engineering and Side-Channel Attacks</li>
+          <li>Quantum Computation.</li>
+        </ul>
+
+        <h2>Work Experience</h2>
+        <ul class="std-list">
+          <li>
+            <strong>Research Engineer</strong>
+            <ul class="std-list">
+              <li>Centre for Development of Telematics (C-DOT), New Delhi</li>
+              <li>Nov 2022 – July 2023</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Postdoctoral Fellow</strong>
+            <ul class="std-list">
+              <li>Indian Institute of Technology Jodhpur, India</li>
+              <li>April 2022 – Oct 2022</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Research Assistant</strong>
+            <ul class="std-list">
+              <li>Indraprastha Institute of Information Technology Delhi, India</li>
+              <li>Aug 2016 – Dec 2017</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Research Associate</strong>
+            <ul class="std-list">
+              <li>Indraprastha Institute of Information Technology Delhi, India</li>
+              <li>Nov 2011 – Mar 2013</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Asst. Prof. (Mathematics)</strong>
+            <ul class="std-list">
+              <li>KCC Institute of Technology and Management, Greater Noida</li>
+              <li>Aug 2010 – Nov 2011</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Lecturer (Mathematics)</strong>
+            <ul class="std-list">
+              <li>Noida Institute of Engineering and Technology, Greater Noida</li>
+              <li>Affiliation: Uttar Pradesh Technical University, Lucknow, India</li>
+              <li>Aug 2008 – Aug 2010</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>Technical Skills</h2>
+        <ul class="std-list">
+          <li><strong>Programming:</strong> C, C++, Python</li>
+          <li><strong>Cryptographic Libraries:</strong> liboqs, OpenSSL, wolfSSL</li>
+          <li><strong>Security Protocols:</strong> PKI, TLS 1.3, IPsec/IKE, Signal Protocol, PKCS #11</li>
+          <li><strong>Development Tools:</strong> Linux, Git, GCC, LLVM/Clang, CMake</li>
+          <li><strong>Security Evaluation:</strong> Side-Channel Analysis, Constant-Time Implementation</li>
+          <li><strong>Formal Verification Tools:</strong> Isabelle/HOL, Coq</li>
+        </ul>
+
+        <h2>Professional Services</h2>
+        <ul class="std-list">
+          <li><strong>Advisory &amp; Curriculum Feedback:</strong> Consulted as an industry expert for the proposed B.Tech. in Electronics &amp; Communication Engineering (Quantum Technology) programme, SGT University, Gurugram (November 2026).</li>
+          <li><strong>Reviewer:</strong> IEEE Transactions on Information Forensics and Security (TIFS); Multimedia Tools and Applications</li>
+          <li><strong>Sub-reviewer:</strong> Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</li>
+        </ul>
+
+        <h2>Awards and Honors</h2>
+        <ul class="std-list">
+          <li>2010: Awarded CSIR-NET (JRF), Junior Research Fellowship in Mathematics, with All India Rank 74.</li>
+          <li>2011: Qualified GATE fellowship exam in Mathematics with AIR-235.</li>
+        </ul>
+      </section>
+
+      <!-- PUBLICATIONS -->
+      <section id="tab-publications" class="tab-panel" role="tabpanel">
+        <h2>Publications <span class="note-small">[Author naming convention: <a href="https://www.ams.org/learning-careers/leaders/CultureStatement04.pdf" target="_blank" rel="noopener">culture statement</a>]</span></h2>
+
+        <div class="pub-toolbar">
+          <input type="search" class="pub-search" id="pubSearch" placeholder="Filter by title, author, or venue..." aria-label="Filter publications" oninput="filterPubs()" />
+          <div class="pub-filters" role="group" aria-label="Publication categories">
+            <button type="button" class="filter-btn active" data-cat="all" onclick="setPubFilter('all', this)">All</button>
+            <button type="button" class="filter-btn" data-cat="conference" onclick="setPubFilter('conference', this)">Conferences</button>
+            <button type="button" class="filter-btn" data-cat="journal" onclick="setPubFilter('journal', this)">Journals</button>
+            <button type="button" class="filter-btn" data-cat="eprint" onclick="setPubFilter('eprint', this)">ePrint</button>
+          </div>
+        </div>
+
+        <ul class="std-list" id="pubList">
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Distribution-Matched Codes for Fuzzy-PSI Fingerprint Authentication</strong><span class="pub-year">2026</span></div>
+            Ayan Chattopadhyay, Amit Kumar Chauhan, Prabhudutta Prusti, Rohitkumar Upadhyay<br />
+            <em>SPACE 2026</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://space2026.isec.tugraz.at/program/accepted-papers/" target="_blank" rel="noopener">SPACE 2026 Program</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Post-Quantum Security of Key-Alternating Feistel Ciphers</strong><span class="pub-year">2025</span></div>
+            Jyotirmoy Basak, Ritam Bhaumik, Amit Kumar Chauhan, Ravindra Jejurikar, Ashwin Jha, Anandarup Roy, André Schrottenloher, Suprita Talnikar<br />
+            <em>ASIACRYPT (1) 2025</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://doi.org/10.1007/978-981-95-5018-0_15" target="_blank" rel="noopener">Springer DOI</a>
+              <a class="pub-link" href="https://inria.hal.science/hal-05406482/document" target="_blank" rel="noopener">HAL Preprint</a>
+            </div>
+          </li>
+          <li data-cat="eprint">
+            <div class="pub-head"><strong>Improved Cryptanalysis of FEA-1 and FEA-2 using Square Attacks</strong><span class="pub-year">2025</span></div>
+            Abhishek Kumar, Amit Kumar Chauhan, Somitra Kumar Sanadhya<br />
+            <em>IACR Cryptol. ePrint Arch. 2025: 547 (2025)</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://eprint.iacr.org/2025/547" target="_blank" rel="noopener">IACR ePrint</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Square Attacks on Format-Preserving Encryption Schemes: FEA-1 and FEA-2</strong><span class="pub-year">2023</span></div>
+            Amit Kumar Chauhan, Abhishek Kumar and Somitra Sanadhya<br />
+            <em>SSS 2023</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/sss" target="_blank" rel="noopener">Springer SSS</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Implementing Grover Oracle for Lightweight Block Ciphers under Depth Constraints</strong><span class="pub-year">2022</span></div>
+            Subodh Bijwe, Amit Kumar Chauhan and Somitra Sanadhya<br />
+            <em>ACISP 2022</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/acisp" target="_blank" rel="noopener">Springer ACISP</a>
+            </div>
+          </li>
+          <li data-cat="eprint">
+            <div class="pub-head"><strong>Quantum Security of Lai-Massey based FOX construction</strong><span class="pub-year">2022</span></div>
+            Amit Kumar Chauhan and Somitra Kumar Sanadhya<br />
+            <em>IACR Cryptol. ePrint Arch. 2022: 1001</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://eprint.iacr.org/2022/1001" target="_blank" rel="noopener">IACR ePrint</a>
+            </div>
+          </li>
+          <li data-cat="journal">
+            <div class="pub-head"><strong>Quantum Free-start Collision Attacks on Double Block Length Hash Functions</strong><span class="pub-year">2021</span></div>
+            Amit Kumar Chauhan, Abhishek Kumar and Somitra Sanadhya<br />
+            <em>IACR Transactions on Symmetric Cryptology (ToSC) 2021</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://tosc.iacr.org/" target="_blank" rel="noopener">IACR ToSC</a>
+            </div>
+          </li>
+          <li data-cat="journal">
+            <div class="pub-head"><strong>PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber</strong><span class="pub-year">2021</span></div>
+            Naina Gupta, Arpan Jati, Amit Kumar Chauhan and Anupam Chattopadhyay<br />
+            <em>IEEE Transactions on Parallel Distributed Systems 2021</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener">IEEE Xplore</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Quantum Resource Estimates for Grover's Key Search on ARIA</strong><span class="pub-year">2020</span></div>
+            Amit Kumar Chauhan and Somitra Sanadhya<br />
+            <em>SPACE 2020</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/space" target="_blank" rel="noopener">Springer SPACE</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Revocable Identity-based Encryption from Codes with Rank Metric</strong><span class="pub-year">2018</span></div>
+            Donghoon Chang, Amit Kumar Chauhan, Sandeep Kumar and Somitra Sanadhya<br />
+            <em>CT-RSA 2018</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/ctrsa" target="_blank" rel="noopener">Springer CT-RSA</a>
+            </div>
+          </li>
+          <li data-cat="journal">
+            <div class="pub-head"><strong>RCB: Leakage-Resilient Authenticated Encryption via Re-Keying</strong><span class="pub-year">2018</span></div>
+            Megha Agrawal, Tarun Bansal, Donghoon Chang, Amit Kumar Chauhan, Jinkeon Kang and Somitra Sanadhya<br />
+            <em>Journal of Supercomputing 2018</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/journal/11227" target="_blank" rel="noopener">Springer</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Exploiting the Leakage: Analysis of Some Authenticated Encryption Schemes</strong><span class="pub-year">2016</span></div>
+            Donghoon Chang, Amit Kumar Chauhan, Naina Gupta, Arpan Jati and Somitra Sanadhya<br />
+            <em>SPACE 2016</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/space" target="_blank" rel="noopener">Springer SPACE</a>
+            </div>
+          </li>
+          <li data-cat="conference">
+            <div class="pub-head"><strong>Apollo: End-to-End Verifiable Voting Protocol using Mixnet and Hidden Tweaks</strong><span class="pub-year">2015</span></div>
+            Donghoon Chang, Amit Kumar Chauhan, Muhammed Noufal K and Jinkeon Kang<br />
+            <em>ICISC 2015</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/icisc" target="_blank" rel="noopener">Springer ICISC</a>
+            </div>
+          </li>
+        </ul>
+
+        <h2>Manuscripts</h2>
+        <ul class="std-list">
+          <li>
+            <div class="pub-head"><strong>Insider-Secure Signcryption with Multi-User Security from Discrete-Logarithm Assumptions</strong><span class="pub-year">Preprint</span></div>
+            Donghoon Chang, Amit Kumar Chauhan and Somitra Sanadhya
+            <div class="pub-actions">
+              <a class="pub-link" href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR ePrint Archive</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- BLOGS & NEWS -->
+      <section id="tab-blogs" class="tab-panel" role="tabpanel">
+        <h2>Blogs</h2>
+        <ul class="std-list">
+          <li><em>Blog posts coming soon.</em> Add links and notes on post-quantum cryptography, CBOMs, and side-channel engineering here.</li>
+        </ul>
+
+        <h2>News</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">Aug 11, 2025</span>
+            <span class="news-body"><a href="#publications" onclick="showTab('publications'); return false;">paper</a> on a practical cryptanalysis of pseudorandom correlation generators based on quasi-Abelian syndrome decoding accepted in <strong>Asiacrypt 2025</strong> 📝</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">May 21, 2025</span>
+            <span class="news-body">preprint on post-quantum blind hash-and-sign signatures on <a href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR eprint</a> 📝</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">May 19, 2025</span>
+            <span class="news-body">preprint on a practical cryptanalysis of pseudorandom correlation generators based on quasi-Abelian syndrome decoding is now on <a href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR eprint</a> 📝</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Apr 30, 2025</span>
+            <span class="news-body">preprint on a threshold decryption in Niederreiter’s public-key encryption is now on <a href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR eprint</a> 📝</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Apr 11, 2025</span>
+            <span class="news-body">Andersson Calle Viera defended his <a href="#home" onclick="showTab('home'); return false;">Ph. D. thesis</a> 🎓</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- INVITED TALKS -->
+      <section id="tab-talks" class="tab-panel" role="tabpanel">
+        <h2>Invited Talks</h2>
+        <ul class="std-list">
+          <li><strong>Building Quantum-Secure Communication Networks.</strong> Telecom Regulatory Authority of India (TRAI). September 2026.</li>
+          <li><strong>Masking Techniques for Side-Channel Attack Resistance.</strong> National Instructional Workshop on Cryptology, organized by LNMIIT Jaipur. July 13–15, 2026.</li>
+          <li><strong>Quantum-Safe Cryptography.</strong> Celebrating BB84 Turing Award, IIIT Delhi. May 2026.</li>
+          <li><strong>Cryptography in the Quantum Age: Threats, Readiness, and Challenges.</strong> NCA-T Ghaziabad, organized by the Department of Telecommunications (DoT). March 2026.</li>
+          <li><strong>Quantum Algorithms and Their Implications for Cryptography.</strong> VSIT, Ahmedabad. December 2025.</li>
+          <li><strong>Introduction to Cryptography, Threats, and Crypto-Agility.</strong> VBIT, Telangana. November 2025.</li>
+          <li><strong>Quantum Algorithms and Applications to Cryptography.</strong> Faculty Development Programme, CHRIST University, Bangalore. December 2024.</li>
+          <li><strong>Applications of Quantum Cryptography in Telecom.</strong> National Telecom Institute and Department of Telecommunications, Delhi. July 2024.</li>
+          <li><strong>CRYSTALS-Kyber: Lattice-Based Key Exchange.</strong> National Cryptology Workshop, MNIT Allahabad. July 2024.</li>
+          <li><strong>Lattice-Based KEM &amp; Signatures: Kyber and Dilithium.</strong> C-DoT, New Delhi. February 2021.</li>
+        </ul>
+      </section>
+
+      <!-- TEACHING -->
+      <section id="tab-teaching" class="tab-panel" role="tabpanel">
+        <h2>Courses</h2>
+        <ul class="std-list">
+          <li>Post-Quantum Cryptography: Theory and Applications (IIIT Naya Raipur)</li>
+        </ul>
+
+        <h2>Teaching Assistant</h2>
+        <ul class="std-list">
+          <li>
+            <strong>At IIT Ropar</strong>
+            <ul class="std-list">
+              <li>Winter 2020, 21, 22: Theory of Computation (CS306)</li>
+              <li>Monsoon 2020, 21: Data Structures and Algorithms (CS506)</li>
+              <li>Monsoon 2019: Applied Cryptography</li>
+              <li>Monsoon 2018: Algorithms (CSL-356)</li>
+              <li>Winter 2018, 19: Foundations of Computer Science (CSL-608)</li>
+            </ul>
+          </li>
+          <li>
+            <strong>At IIIT Delhi</strong>
+            <ul class="std-list">
+              <li>Monsoon 2017: Applied Cryptography (CSE-546)</li>
+              <li>Winter 2017: Theory of Modern Cryptography (CSE-524)</li>
+              <li>Winter 2015: Topics in Cryptanalysis (CSE-793)</li>
+              <li>Winter 2016: Elementary Number Theory (MTH-502)</li>
+              <li>Monsoon 2013, 14, 15, 16: Discrete Mathematics (CSE-121)</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>Instructor</h2>
+        <ul class="std-list">
+          <li>
+            <strong>At KCC ITM Greater Noida</strong>
+            <ul class="std-list">
+              <li>Monsoon 2011: Engineering Mathematics-I (Calculus, Linear Algebra), B.Tech. 1st semester.</li>
+              <li>Monsoon 2011: Business Statistics, MBA 1st semester.</li>
+              <li>Winter 2011: Operations Research, MBA 2nd semester.</li>
+              <li>Winter 2011: Engineering Mathematics-II (Differential Equations), B.Tech. 2nd semester.</li>
+              <li>Monsoon 2010: Engineering Mathematics-III (Complex Analysis, Numerical Techniques), B.Tech. 3rd semester.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>At NIET Greater Noida</strong>
+            <ul class="std-list">
+              <li>Winter 2010: Engineering Mathematics-II (Differential Equations), B.Tech. 2nd semester.</li>
+              <li>Winter 2010: Pharmaceutical Biostatistics (Calculus, Probability and Statistics), B.Pharma. 2nd semester.</li>
+              <li>Monsoon 2009: Engineering Mathematics-III (Complex Analysis, Numerical Techniques), B.Tech. 3rd semester.</li>
+              <li>Winter 2009: Numerical and Statistical Techniques, MCA 2nd semester.</li>
+              <li>Monsoon 2008: Engineering Mathematics-III (Complex Analysis, Numerical Techniques), B.Tech. 3rd semester.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p class="note-small">
+          <strong>Remark:</strong> The syllabi covered for mathematics courses for BTech, MCA, and MBA were largely based on the following topics: Calculus, Linear Algebra, Complex Analysis, Numerical Analysis, Differential Equations, Laplace and Fourier Transforms, Operations Research, Probability and Mathematical Statistics.
+        </p>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="tab-contact" class="tab-panel" role="tabpanel">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Email</h3>
+            <p>
+              <a href="mailto:amit.c@qnulabs.com">amit.c@qnulabs.com</a>
+              <button type="button" class="chip-btn" onclick="copyText('amit.c@qnulabs.com', 'Email copied')">Copy</button>
+            </p>
+          </div>
+          <div class="contact-card">
+            <h3>Affiliation</h3>
+            <p>PQC Centre of Excellence, <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a></p>
+          </div>
+        </div>
+        <ul class="std-list">
+          <li><strong>Office Address:</strong> 406, QNu Labs, Baani The Address, Golf Course Road, Sector 56, Gurgaon, Haryana-122011</li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/crypto-amit" target="_blank" rel="noopener">github.com/crypto-amit</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/amitkrypt/" target="_blank" rel="noopener">linkedin.com/in/amitkrypt</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VALID_TABS = ['home', 'publications', 'blogs', 'talks', 'teaching', 'contact'];
+    let activePubCat = 'all';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard?.writeText(text).then(() => showToast(label)).catch(() => showToast('Copy failed'));
+    }
+
+    function showTab(name, updateHash = true) {
+      if (!VALID_TABS.includes(name)) name = 'home';
+      document.querySelectorAll('.tab-panel').forEach((el) => {
+        el.classList.toggle('active', el.id === 'tab-' + name);
+      });
+      document.querySelectorAll('nav button').forEach((btn) => {
+        const selected = btn.dataset.tab === name;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+      if (updateHash && window.location.hash !== '#' + name) {
+        history.replaceState(null, '', '#' + name);
+      }
+      if (window.scrollY > 120) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('themeToggle').textContent = theme === 'dark' ? 'Light' : 'Dark';
+      localStorage.setItem('theme', theme);
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    function setPubFilter(cat, btn) {
+      activePubCat = cat;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      filterPubs();
+    }
+
+    function filterPubs() {
+      const q = (document.getElementById('pubSearch')?.value || '').trim().toLowerCase();
+      document.querySelectorAll('#pubList > li').forEach((li) => {
+        const matchesCat = activePubCat === 'all' || li.dataset.cat === activePubCat;
+        const matchesQuery = !q || li.textContent.toLowerCase().includes(q);
+        li.style.display = matchesCat && matchesQuery ? '' : 'none';
+      });
+    }
+
+    // Keyboard arrow navigation for tabs
+    const tablist = document.querySelector('nav[role="tablist"]');
+    tablist?.addEventListener('keydown', (e) => {
+      const tabs = [...tablist.querySelectorAll('button')];
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        showTab(next.dataset.tab);
+      }
+    });
+
+    // Init theme & hash tab
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (VALID_TABS.includes(initialHash)) showTab(initialHash, false);
+    window.addEventListener('hashchange', () => showTab(window.location.hash.replace('#', ''), false));
+  </script>
+</body>
+</html>
