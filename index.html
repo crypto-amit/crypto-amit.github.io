@@ -16,139 +16,135 @@
   <style>
 :root {
   color-scheme: light;
-  --bg:#f3f6f8; --surface:#fff; --surface-soft:#f6faf9;
-  --text:#172b3a; --muted:#607482; --border:#dfe8e9;
-  --navy:#142b3b; --navy-2:#1c3b4d; --teal:#16a596;
-  --teal-dark:#087d75; --teal-soft:#e5f5f2;
+  --bg:#ffffff; --surface:#ffffff; --surface-soft:#f7f9fa;
+  --text:#1f2933; --muted:#6b7785; --border:#e5e9ee;
+  --link:#2b6cb0; --link-hover:#1e4e8c;
+  --navy:#142b3b; --teal:#16a596; --teal-dark:#087d75; --teal-soft:#e5f5f2;
   --badge-bg:#edf6f5; --badge-text:#0b6e66;
-  --shadow:0 16px 42px rgba(18,43,59,.08); --radius:18px;
+  --shadow:0 12px 30px rgba(18,43,59,.07); --radius:16px;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg:#0b151d; --surface:#11202b; --surface-soft:#162936;
-  --text:#e6f1f5; --muted:#97b0be; --border:#233947;
-  --navy:#0e1e29; --navy-2:#172f3f; --teal:#24c4b3;
-  --teal-dark:#6ce2d5; --teal-soft:rgba(36,196,179,.14);
+  --bg:#0d161d; --surface:#121f28; --surface-soft:#172733;
+  --text:#e6f1f5; --muted:#97b0be; --border:#243846;
+  --link:#68b5e8; --link-hover:#9ad0f5;
+  --navy:#0e1e29; --teal:#24c4b3; --teal-dark:#6ce2d5; --teal-soft:rgba(36,196,179,.14);
   --badge-bg:rgba(36,196,179,.14); --badge-text:#7be8dc;
-  --shadow:0 18px 44px rgba(0,0,0,.35);
+  --shadow:0 16px 38px rgba(0,0,0,.35);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{
   margin:0;
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  background:linear-gradient(135deg,var(--bg) 0%,var(--surface-soft) 100%);
-  color:var(--text);line-height:1.72;font-size:15.5px;-webkit-font-smoothing:antialiased;
+  background:var(--bg);color:var(--text);line-height:1.72;font-size:15.5px;-webkit-font-smoothing:antialiased;
   transition:background .25s ease,color .25s ease
 }
-a{color:var(--teal-dark);text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(22,165,150,.45);outline-offset:3px;border-radius:8px}
-.topnav{position:sticky;top:0;z-index:20;background:rgba(16,37,51,.96);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px)}
-.topnav-inner{max-width:1280px;min-height:72px;margin:auto;padding:.65rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
-.brand{color:#fff;font-weight:800;font-size:1.02rem;letter-spacing:-.035em;white-space:nowrap}
-.brand:hover{color:#83e0d4;text-decoration:none}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-hover);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(43,108,176,.35);outline-offset:3px;border-radius:8px}
+
+/* Top bar */
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+html[data-theme="dark"] .topnav{background:rgba(13,22,29,.94)}
+.topnav-inner{max-width:1180px;min-height:66px;margin:auto;padding:.55rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+.brand{color:var(--text);font-weight:700;font-size:1rem;letter-spacing:-.02em;white-space:nowrap}
+.brand:hover{color:var(--link);text-decoration:none}
 .nav-wrap{display:flex;align-items:center;gap:.5rem;min-width:0}
-nav{display:flex;align-items:center;justify-content:flex-end;gap:.32rem;flex-wrap:wrap}
-nav button{border:1px solid transparent;background:transparent;color:#c4d2d9;font:inherit;font-size:.87rem;font-weight:650;cursor:pointer;padding:.52rem .8rem;border-radius:999px;transition:.2s;white-space:nowrap}
-nav button:hover{color:#fff;background:rgba(255,255,255,.09)}
-nav button.active{color:#102b37;background:#8ce0d5;box-shadow:0 5px 16px rgba(0,0,0,.18)}
-.theme-toggle{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e8f4f4;font:inherit;font-size:.82rem;font-weight:650;padding:.48rem .75rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.2s}
-.theme-toggle:hover{background:rgba(255,255,255,.16);color:#fff}
-.container{max-width:1280px;margin:0 auto;padding:2.25rem 1.5rem 5rem;display:grid;grid-template-columns:292px minmax(0,1fr);gap:2rem;align-items:start}
-aside{position:sticky;top:96px;padding:1.65rem;background:linear-gradient(160deg,#17374a 0%,#102a3b 100%);color:#eef7f7;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);box-shadow:var(--shadow)}
-.avatar{width:152px;height:152px;border-radius:50%;object-fit:cover;object-position:center 20%;display:block;margin:0 auto 1.25rem;border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 5px rgba(22,165,150,.22),0 12px 28px rgba(0,0,0,.2)}
-.sidebar-name{font-size:1.35rem;font-weight:800;line-height:1.25;letter-spacing:-.04em;margin-bottom:.45rem;text-align:center;color:#fff}
-.sidebar-role{text-align:center;color:#c3d4dc;font-size:.92rem;line-height:1.55;margin-bottom:1rem}
-aside>.sidebar-name:nth-of-type(2){display:table;margin:0 auto 1rem;padding:.35rem .75rem;border-radius:999px;color:#a6eee3;background:rgba(22,165,150,.16);border:1px solid rgba(124,224,211,.25);font-size:.76rem;letter-spacing:.01em;font-weight:750}
-.meta-list,.contact-links{list-style:none;padding:0;margin:0;font-size:.9rem}
-.meta-list{text-align:center;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,.16);color:#c3d4dc}
-.contact-links{padding-top:1rem}
-.contact-links li{margin:.25rem 0}
-.contact-links a{display:flex;align-items:center;gap:.65rem;padding:.48rem .65rem;border-radius:10px;color:#e8f4f4;font-weight:600;transition:background .2s,color .2s}
-.contact-links a svg{flex:0 0 17px;width:17px;height:17px;stroke:#79d9cc}
-.contact-links a:hover{text-decoration:none;background:rgba(255,255,255,.09);color:#9be8de}
+nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+nav button{border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;padding:.45rem .78rem;border-radius:999px;transition:.18s;white-space:nowrap}
+nav button:hover{color:var(--text);background:var(--surface-soft)}
+nav button.active{color:var(--link);background:rgba(43,108,176,.09)}
+.theme-toggle{border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-size:.8rem;font-weight:600;padding:.42rem .72rem;border-radius:999px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{color:var(--text);border-color:var(--link)}
+
+/* Main container */
+.container{max-width:1180px;margin:0 auto;padding:2.75rem 1.5rem 5rem;display:grid;grid-template-columns:300px minmax(0,1fr);gap:3rem;align-items:start}
+
+/* Left profile column (matches screenshot) */
+.profile-rail{position:sticky;top:96px;text-align:center}
+.avatar{width:215px;height:215px;border-radius:50%;object-fit:cover;object-position:center 20%;display:block;margin:0 auto 1.45rem;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.profile-name{margin:0 0 .35rem;font-size:1.75rem;font-weight:500;line-height:1.2;letter-spacing:-.02em;color:var(--text)}
+.profile-role{margin:0 0 .25rem;font-size:1.05rem;font-weight:400;color:var(--muted)}
+.profile-org{margin:0 0 1.25rem;font-size:1.02rem;line-height:1.45}
+.icon-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem .8rem;padding:0;margin:0;list-style:none}
+.icon-links a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;color:var(--link);border-radius:6px;transition:transform .15s ease,color .15s ease,background .15s ease}
+.icon-links a:hover{color:var(--link-hover);background:rgba(43,108,176,.08);transform:translateY(-1px);text-decoration:none}
+.icon-links svg{width:20px;height:20px;fill:currentColor}
+
+/* Right content column */
 main{min-width:0}
-.tab-panel{display:none;animation:riseIn .28s ease both}
+.tab-panel{display:none;animation:riseIn .24s ease both}
 .tab-panel.active{display:block}
-@keyframes riseIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.about-heading{margin:0 0 1.15rem;font-size:2.1rem;font-weight:500;letter-spacing:-.025em;color:var(--text)}
+.about-prose p{margin:0 0 1.15rem;font-size:1.02rem;line-height:1.68;color:var(--text)}
+
+.two-col-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.25rem;margin-top:2rem;align-items:start}
+.two-col-meta h3{margin:0 0 .85rem;font-size:1.3rem;font-weight:600;letter-spacing:-.015em;color:var(--text)}
+
+.interests-list{margin:0;padding-left:1.2rem;color:var(--text)}
+.interests-list li{margin:.35rem 0;font-size:.98rem;line-height:1.55}
+
+.edu-list{list-style:none;margin:0;padding:0}
+.edu-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.15rem .65rem;margin-bottom:1rem;align-items:start}
+.edu-icon{color:var(--text);padding-top:.15rem}
+.edu-icon svg{width:20px;height:20px;fill:currentColor}
+.edu-degree{font-size:.98rem;font-weight:500;line-height:1.4;color:var(--text)}
+.edu-school{font-size:.9rem;color:var(--muted);line-height:1.35}
+
+/* Secondary tabs */
+h2{display:flex;align-items:center;gap:.65rem;margin:2rem 0 1rem;padding-bottom:.65rem;border-bottom:1px solid var(--border);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 .tab-panel>h2:first-child{margin-top:0}
-h2{display:flex;align-items:center;gap:.7rem;margin:2.2rem 0 1rem;padding:0 0 .75rem;border-bottom:1px solid var(--border);color:var(--text);font-size:1.3rem;line-height:1.35;font-weight:800;letter-spacing:-.035em}
-h2::before{content:"";display:inline-block;flex:0 0 5px;height:1.35rem;border-radius:5px;background:linear-gradient(180deg,var(--teal),#75cfc3)}
-p{margin:0 0 1rem}
 ul.std-list{list-style:none;padding:0;margin:0 0 1.4rem}
-ul.std-list>li{position:relative;margin:0 0 .7rem;padding:.95rem 1.1rem .95rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 4px 14px rgba(18,43,59,.035);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-ul.std-list>li:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:rgba(22,165,150,.35)}
-ul.std-list>li::before{content:"";position:absolute;left:0;top:1.05rem;bottom:1.05rem;width:3px;border-radius:4px;background:#77cfc3}
-ul.std-list ul.std-list{margin:.55rem 0 0;padding-left:.75rem}
-ul.std-list ul.std-list>li{margin:.3rem 0;padding:.2rem 0 .2rem .8rem;background:transparent;border:0;box-shadow:none;transform:none;font-size:.94rem}
-ul.std-list ul.std-list>li:hover{transform:none;box-shadow:none}
-ul.std-list ul.std-list>li::before{top:.75rem;bottom:.75rem;background:#b6ded8}
-.note-small{color:var(--muted);font-size:.82rem;font-weight:500}
-strong{color:var(--text)}
-em{color:var(--teal-dark)}
+ul.std-list>li{position:relative;margin:0 0 .7rem;padding:.95rem 1.15rem .95rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 12px rgba(18,43,59,.03)}
+ul.std-list>li::before{content:"";position:absolute;left:0;top:.95rem;bottom:.95rem;width:3px;border-radius:4px;background:var(--teal)}
+ul.std-list ul.std-list{margin:.5rem 0 0;padding-left:.75rem}
+ul.std-list ul.std-list>li{margin:.25rem 0;padding:.15rem 0 .15rem .75rem;background:transparent;border:0;box-shadow:none;font-size:.94rem}
+ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
+.note-small{color:var(--muted);font-size:.84rem}
 
-/* News timeline layout */
-.news-list{list-style:none;padding:0;margin:0 0 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 4px 14px rgba(18,43,59,.035);overflow:hidden}
-.news-item{display:grid;grid-template-columns:128px minmax(0,1fr);gap:.25rem 1.25rem;padding:.95rem 1.2rem;border-bottom:1px solid var(--border)}
+.news-list{list-style:none;padding:0;margin:0 0 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.news-item{display:grid;grid-template-columns:128px minmax(0,1fr);gap:.25rem 1.25rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--border)}
 .news-item:last-child{border-bottom:0}
-.news-date{font-weight:700;color:var(--text);font-size:.92rem;white-space:nowrap}
-.news-body{font-size:.95rem;color:var(--text)}
+.news-date{font-weight:700;font-size:.92rem;white-space:nowrap}
+.news-body{font-size:.95rem}
 
-/* Publications toolbar & publisher links */
 .pub-toolbar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
-.pub-search{flex:1 1 240px;min-width:200px;padding:.62rem .9rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:.92rem}
+.pub-search{flex:1 1 240px;min-width:200px;padding:.62rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.92rem}
 .pub-filters{display:flex;flex-wrap:wrap;gap:.35rem}
-.filter-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-size:.83rem;font-weight:650;padding:.45rem .78rem;border-radius:999px;cursor:pointer;transition:.18s}
-.filter-btn:hover,.filter-btn.active{background:var(--teal-soft);color:var(--teal-dark);border-color:rgba(22,165,150,.45)}
+.filter-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-size:.83rem;font-weight:600;padding:.42rem .75rem;border-radius:999px;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--teal-soft);color:var(--teal-dark);border-color:rgba(22,165,150,.4)}
 .pub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
-.pub-year{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
-.pub-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
-.pub-link,.chip-btn{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border);background:var(--surface-soft);color:var(--teal-dark);font:inherit;font-size:.78rem;font-weight:650;padding:.28rem .68rem;border-radius:8px;cursor:pointer;transition:.18s;text-decoration:none}
-.pub-link:hover,.chip-btn:hover{border-color:var(--teal);background:var(--teal-soft);text-decoration:none}
+.pub-year{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;padding:.2rem .55rem;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
+.pub-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.pub-link,.chip-btn{display:inline-flex;align-items:center;border:1px solid var(--border);background:var(--surface-soft);color:var(--link);font:inherit;font-size:.78rem;font-weight:600;padding:.26rem .65rem;border-radius:7px;cursor:pointer;text-decoration:none}
+.pub-link:hover,.chip-btn:hover{border-color:var(--link);text-decoration:none}
 
-/* Contact */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-bottom:1.4rem}
-.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.05rem 1.15rem;box-shadow:0 4px 14px rgba(18,43,59,.035)}
-.contact-card h3{margin:0 0 .35rem;font-size:.98rem;color:var(--text)}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem}
+.contact-card h3{margin:0 0 .35rem;font-size:.98rem}
 .contact-card p{margin:0;font-size:.92rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 
-/* Toast */
-.toast{position:fixed;right:1.25rem;bottom:1.25rem;z-index:40;background:#102a3b;color:#eef7f7;border:1px solid rgba(124,224,211,.35);padding:.65rem 1rem;border-radius:12px;font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}
+.toast{position:fixed;right:1.25rem;bottom:1.25rem;z-index:40;background:#102a3b;color:#eef7f7;padding:.65rem 1rem;border-radius:10px;font-size:.88rem;font-weight:600;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translateY(0)}
 
-@media(max-width:960px){
-  .container{grid-template-columns:250px minmax(0,1fr);gap:1.25rem}
-  aside{padding:1.25rem}.avatar{width:132px;height:132px}
-  .topnav-inner{padding-inline:1rem}
-}
-@media(max-width:860px){
-  .topnav-inner{align-items:flex-start;flex-direction:column;gap:.55rem;padding:.8rem 1rem .7rem}
-  .nav-wrap{width:100%;justify-content:space-between}
-  nav{flex:1 1 auto;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:thin}
-  nav button{flex:0 0 auto;font-size:.83rem}
-  .container{grid-template-columns:1fr;gap:1.25rem;padding:1.25rem 1rem 3.5rem}
-  aside{position:static;display:grid;grid-template-columns:96px minmax(0,1fr);gap:.35rem 1.1rem;align-items:center;padding:1.15rem}
-  .avatar{grid-row:1 / span 4;width:96px;height:96px;margin:0}
-  .sidebar-name,.sidebar-role,.meta-list{text-align:left}
-  .sidebar-name{font-size:1.15rem;margin:0}
-  aside>.sidebar-name:nth-of-type(2){display:inline-block;margin:.25rem 0;padding:.24rem .6rem;font-size:.72rem}
-  .meta-list{border-bottom:0;padding-bottom:0;font-size:.84rem}
-  .contact-links{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.35rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.14)}
-  .contact-links li{margin:0}
-  .news-item{grid-template-columns:1fr;gap:.2rem}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+@media(max-width:920px){
+  .container{grid-template-columns:1fr;gap:2rem;padding-top:1.75rem}
+  .profile-rail{position:static}
+  .avatar{width:165px;height:165px}
+  .two-col-meta{grid-template-columns:1fr;gap:1.5rem}
+  .news-item{grid-template-columns:1fr}
 }
 @media print{
   .topnav,.theme-toggle,.pub-toolbar,.pub-actions,.toast{display:none!important}
-  body{background:#fff;color:#000;font-size:12pt}
   .container{display:block;padding:0}
-  aside{position:static;background:#fff;color:#000;border:0;box-shadow:none;padding:0 0 1rem}
+  .profile-rail{position:static;text-align:left;margin-bottom:1.5rem}
+  .avatar{margin:0 0 1rem}
+  .icon-links{justify-content:flex-start}
   .tab-panel{display:block!important;page-break-after:always}
   .tab-panel:last-child{page-break-after:auto}
-  ul.std-list>li{box-shadow:none;break-inside:avoid}
 }
   </style>
 </head>
@@ -171,140 +167,99 @@ em{color:var(--teal-dark)}
   </header>
 
   <div class="container">
-    <aside>
+    <aside class="profile-rail">
       <img class="avatar" src="profile.jpg" alt="Amit Kumar Chauhan" />
-      <div class="sidebar-name">Amit Kumar Chauhan</div>
-      <div class="sidebar-role">Senior Researcher, QNu Labs</div>
-      <div class="sidebar-name">Post-Quantum Cryptography</div>
-      <ul class="meta-list">
-        <li>Gurugram/Bangalore, India</li>
-      </ul>
-      <ul class="contact-links">
+      <h1 class="profile-name">Amit Kumar Chauhan</h1>
+      <div class="profile-role">Senior Research Associate</div>
+      <div class="profile-org">
+        <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a><br />
+        <span class="note-small">Gurugram / Bengaluru, India</span>
+      </div>
+      <ul class="icon-links" aria-label="Profile links">
         <li>
-          <a href="mailto:amit.c@qnulabs.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-            Email (QNu Labs)
+          <a href="mailto:amit.c@qnulabs.com" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
           </a>
         </li>
         <li>
-          <a href="https://github.com/crypto-amit" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
+          <a href="https://github.com/crypto-amit" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-1.97c-3.22.7-3.9-1.55-3.9-1.55-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.19a11.1 11.1 0 0 1 5.8 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.42-5.29 5.71.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
           </a>
         </li>
         <li>
-          <a href="https://www.linkedin.com/in/amitkrypt/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
+          <a href="https://www.linkedin.com/in/amitkrypt/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://eprint.iacr.org/" target="_blank" rel="noopener" title="IACR ePrint" aria-label="IACR ePrint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM7 12h10v1.8H7V12zm0 4h10v1.8H7V16z"/></svg>
           </a>
         </li>
       </ul>
     </aside>
 
     <main>
-      <!-- HOME -->
+      <!-- HOME (Reference-style layout) -->
       <section id="tab-home" class="tab-panel active" role="tabpanel">
-        <h2>Biography</h2>
-        <ul class="std-list">
-          <li>
-            Senior Research Associate, PQC Centre of Excellence, <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, Bangalore
-            <ul class="std-list">
-              <li>Co-Supervisor, Department of ECE, <a href="https://nitdgp.ac.in/" target="_blank" rel="noopener">NIT Durgapur</a></li>
-              <li>Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a></li>
-              <li>Life Member, Cryptology Research Society of India (Membership ID: S/0262)</li>
-            </ul>
-          </li>
-          <li>
-            Previously, I worked as a Research Engineer in the Post-Quantum Cryptography (PQC) group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a>, New Delhi.
-          </li>
-          <li>
-            <strong>Office:</strong> 406, QNu Labs, Baani The Address, Golf Course Road, Sector 56, Gurgaon, Haryana-122011
-          </li>
-        </ul>
+        <h2 class="about-heading">About me</h2>
+        <div class="about-prose">
+          <p>
+            I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, working between Gurugram and Bengaluru, India. I earned my Ph.D. in Computer Science and Engineering from the <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology Ropar</a>, with a dissertation on the post-quantum security of symmetric-key cryptosystems. My work focuses on post-quantum cryptography, symmetric-key and quantum cryptanalysis, cryptographic engineering, and side-channel security.
+          </p>
+          <p>
+            Previously, I worked as a Research Engineer in the PQC group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a>, New Delhi, and as a Postdoctoral Fellow at IIT Jodhpur. Alongside research, I serve as a Co-Supervisor at NIT Durgapur, Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a>, and Guest Faculty with BICIT, BSF.
+          </p>
+        </div>
 
-        <h2>Education</h2>
-        <ul class="std-list">
-          <li>Ph. D. (2022) <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology, Ropar</a></li>
-          <li>M.Tech. (2016) <a href="https://iiitd.ac.in/" target="_blank" rel="noopener">Indraprastha Institute of Information Technology (IIIT-D), Delhi</a></li>
-          <li>M.Sc. (2006) <a href="http://www.mjpru.ac.in/" target="_blank" rel="noopener">MJP Rohilkhand University, Bareilly, UP</a></li>
-          <li>B.Sc. (2006) <a href="http://www.mjpru.ac.in/" target="_blank" rel="noopener">MJP Rohilkhand University, Bareilly, UP</a></li>
-        </ul>
+        <div class="two-col-meta">
+          <div>
+            <h3>Interests</h3>
+            <ul class="interests-list">
+              <li>Post-Quantum Cryptography</li>
+              <li>Symmetric-Key &amp; Quantum Cryptanalysis</li>
+              <li>Cryptographic Engineering</li>
+              <li>Side-Channel Attacks &amp; Masking</li>
+              <li>Security &amp; Privacy Protocols</li>
+              <li>Formal Verification (Isabelle/HOL, Coq)</li>
+            </ul>
+          </div>
 
-        <h2>Research Interests</h2>
-        <ul class="std-list">
-          <li>Post-Quantum Cryptography, Security and Privacy.</li>
-          <li>Cryptographic Engineering and Side-Channel Attacks</li>
-          <li>Quantum Computation.</li>
-        </ul>
+          <div>
+            <h3>Education</h3>
+            <ul class="edu-list">
+              <li class="edu-item">
+                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+                <div>
+                  <div class="edu-degree">Ph.D. in Computer Science, 2022</div>
+                  <div class="edu-school">Indian Institute of Technology Ropar</div>
+                </div>
+              </li>
+              <li class="edu-item">
+                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+                <div>
+                  <div class="edu-degree">M.Tech. in Computer Science, 2016</div>
+                  <div class="edu-school">Indraprastha Institute of Information Technology (IIIT-D), Delhi</div>
+                </div>
+              </li>
+              <li class="edu-item">
+                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+                <div>
+                  <div class="edu-degree">M.Sc. &amp; B.Sc. in Mathematics, 2006</div>
+                  <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-        <h2>Work Experience</h2>
+        <h2>Work Experience &amp; Services</h2>
         <ul class="std-list">
-          <li>
-            <strong>Research Engineer</strong>
-            <ul class="std-list">
-              <li>Centre for Development of Telematics (C-DOT), New Delhi</li>
-              <li>Nov 2022 – July 2023</li>
-            </ul>
-          </li>
-          <li>
-            <strong>Postdoctoral Fellow</strong>
-            <ul class="std-list">
-              <li>Indian Institute of Technology Jodhpur, India</li>
-              <li>April 2022 – Oct 2022</li>
-            </ul>
-          </li>
-          <li>
-            <strong>Research Assistant</strong>
-            <ul class="std-list">
-              <li>Indraprastha Institute of Information Technology Delhi, India</li>
-              <li>Aug 2016 – Dec 2017</li>
-            </ul>
-          </li>
-          <li>
-            <strong>Research Associate</strong>
-            <ul class="std-list">
-              <li>Indraprastha Institute of Information Technology Delhi, India</li>
-              <li>Nov 2011 – Mar 2013</li>
-            </ul>
-          </li>
-          <li>
-            <strong>Asst. Prof. (Mathematics)</strong>
-            <ul class="std-list">
-              <li>KCC Institute of Technology and Management, Greater Noida</li>
-              <li>Aug 2010 – Nov 2011</li>
-            </ul>
-          </li>
-          <li>
-            <strong>Lecturer (Mathematics)</strong>
-            <ul class="std-list">
-              <li>Noida Institute of Engineering and Technology, Greater Noida</li>
-              <li>Affiliation: Uttar Pradesh Technical University, Lucknow, India</li>
-              <li>Aug 2008 – Aug 2010</li>
-            </ul>
-          </li>
-        </ul>
-
-        <h2>Technical Skills</h2>
-        <ul class="std-list">
-          <li><strong>Programming:</strong> C, C++, Python</li>
-          <li><strong>Cryptographic Libraries:</strong> liboqs, OpenSSL, wolfSSL</li>
-          <li><strong>Security Protocols:</strong> PKI, TLS 1.3, IPsec/IKE, Signal Protocol, PKCS #11</li>
-          <li><strong>Development Tools:</strong> Linux, Git, GCC, LLVM/Clang, CMake</li>
-          <li><strong>Security Evaluation:</strong> Side-Channel Analysis, Constant-Time Implementation</li>
-          <li><strong>Formal Verification Tools:</strong> Isabelle/HOL, Coq</li>
-        </ul>
-
-        <h2>Professional Services</h2>
-        <ul class="std-list">
-          <li><strong>Advisory &amp; Curriculum Feedback:</strong> Consulted as an industry expert for the proposed B.Tech. in Electronics &amp; Communication Engineering (Quantum Technology) programme, SGT University, Gurugram (November 2026).</li>
-          <li><strong>Reviewer:</strong> IEEE Transactions on Information Forensics and Security (TIFS); Multimedia Tools and Applications</li>
-          <li><strong>Sub-reviewer:</strong> Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</li>
-        </ul>
-
-        <h2>Awards and Honors</h2>
-        <ul class="std-list">
-          <li>2010: Awarded CSIR-NET (JRF), Junior Research Fellowship in Mathematics, with All India Rank 74.</li>
-          <li>2011: Qualified GATE fellowship exam in Mathematics with AIR-235.</li>
+          <li><strong>Research Engineer</strong> — Centre for Development of Telematics (C-DOT), New Delhi (Nov 2022 – Jul 2023)</li>
+          <li><strong>Postdoctoral Fellow</strong> — Indian Institute of Technology Jodhpur (Apr 2022 – Oct 2022)</li>
+          <li><strong>Technical Skills</strong> — C, C++, Python, liboqs, OpenSSL, wolfSSL, PKI, TLS 1.3, IPsec/IKE, PKCS #11, Isabelle/HOL, Coq</li>
+          <li><strong>Advisory &amp; Reviewing</strong> — Industry expert for B.Tech. ECE (Quantum Technology) curriculum at SGT University (Nov 2026); Reviewer for IEEE TIFS; Sub-reviewer for Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</li>
+          <li><strong>Honors</strong> — CSIR-NET (JRF) in Mathematics (AIR 74, 2010); GATE in Mathematics (AIR 235, 2011); Life Member, CRSI (S/0262)</li>
         </ul>
       </section>
 
@@ -651,7 +606,6 @@ em{color:var(--teal-dark)}
       });
     }
 
-    // Keyboard arrow navigation for tabs
     const tablist = document.querySelector('nav[role="tablist"]');
     tablist?.addEventListener('keydown', (e) => {
       const tabs = [...tablist.querySelectorAll('button')];
@@ -665,7 +619,6 @@ em{color:var(--teal-dark)}
       }
     });
 
-    // Init theme & hash tab
     const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     applyTheme(savedTheme);
 
