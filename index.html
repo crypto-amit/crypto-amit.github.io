@@ -88,7 +88,7 @@ ul.std-list ul.std-list>li::before{top:.75rem;bottom:.75rem;background:#b6ded8}
 strong{color:var(--text)}
 em{color:var(--teal-dark)}
 
-/* Publications toolbar & BibTeX */
+/* Publications toolbar & publisher links */
 .pub-toolbar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
 .pub-search{flex:1 1 240px;min-width:200px;padding:.62rem .9rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:.92rem}
 .pub-filters{display:flex;flex-wrap:wrap;gap:.35rem}
@@ -97,10 +97,8 @@ em{color:var(--teal-dark)}
 .pub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
 .pub-year{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
 .pub-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
-.chip-btn{border:1px solid var(--border);background:var(--surface-soft);color:var(--text);font:inherit;font-size:.78rem;font-weight:650;padding:.28rem .65rem;border-radius:8px;cursor:pointer;transition:.18s}
-.chip-btn:hover{border-color:var(--teal);color:var(--teal-dark)}
-.bibtex-box{display:none;margin-top:.65rem;padding:.75rem .9rem;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto}
-.bibtex-box.open{display:block}
+.pub-link,.chip-btn{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border);background:var(--surface-soft);color:var(--teal-dark);font:inherit;font-size:.78rem;font-weight:650;padding:.28rem .68rem;border-radius:8px;cursor:pointer;transition:.18s;text-decoration:none}
+.pub-link:hover,.chip-btn:hover{border-color:var(--teal);background:var(--teal-soft);text-decoration:none}
 
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-bottom:1.4rem}
@@ -324,70 +322,109 @@ em{color:var(--teal-dark)}
         </div>
 
         <ul class="std-list" id="pubList">
-          <li data-cat="conference" data-bib="@inproceedings{chauhan2026fuzzypsi, title={Distribution-Matched Codes for Fuzzy-PSI Fingerprint Authentication}, author={Chattopadhyay, Ayan and Chauhan, Amit Kumar and Prusti, Prabhudutta and Upadhyay, Rohitkumar}, booktitle={SPACE}, year={2026}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Distribution-Matched Codes for Fuzzy-PSI Fingerprint Authentication</strong><span class="pub-year">2026</span></div>
             Ayan Chattopadhyay, Amit Kumar Chauhan, Prabhudutta Prusti, Rohitkumar Upadhyay<br />
             <em>SPACE 2026</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://dblp.org/pid/177/1990.html" target="_blank" rel="noopener">Publisher / DBLP</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{basak2025feistel, title={Post-Quantum Security of Key-Alternating Feistel Ciphers}, author={Basak, Jyotirmoy and Bhaumik, Ritam and Chauhan, Amit Kumar and others}, booktitle={ASIACRYPT}, year={2025}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Post-Quantum Security of Key-Alternating Feistel Ciphers</strong><span class="pub-year">2025</span></div>
             Jyotirmoy Basak, Ritam Bhaumik, Amit Kumar Chauhan, Ravindra Jejurikar, Ashwin Jha, Anandarup Roy, André Schrottenloher, Suprita Talnikar<br />
             <em>ASIACRYPT (1) 2025</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://iacr.org/archive/asiacrypt2025/" target="_blank" rel="noopener">IACR ASIACRYPT</a>
+            </div>
           </li>
-          <li data-cat="eprint" data-bib="@misc{kumar2025fea, title={Improved Cryptanalysis of FEA-1 and FEA-2 using Square Attacks}, author={Kumar, Abhishek and Chauhan, Amit Kumar and Sanadhya, Somitra Kumar}, howpublished={IACR Cryptology ePrint Archive 2025/547}, year={2025}}">
+          <li data-cat="eprint">
             <div class="pub-head"><strong>Improved Cryptanalysis of FEA-1 and FEA-2 using Square Attacks</strong><span class="pub-year">2025</span></div>
             Abhishek Kumar, Amit Kumar Chauhan, Somitra Kumar Sanadhya<br />
             <em>IACR Cryptol. ePrint Arch. 2025: 547 (2025)</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://eprint.iacr.org/2025/547" target="_blank" rel="noopener">IACR ePrint</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{chauhan2023fea, title={Square Attacks on Format-Preserving Encryption Schemes: FEA-1 and FEA-2}, author={Chauhan, Amit Kumar and Kumar, Abhishek and Sanadhya, Somitra}, booktitle={SSS}, year={2023}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Square Attacks on Format-Preserving Encryption Schemes: FEA-1 and FEA-2</strong><span class="pub-year">2023</span></div>
             Amit Kumar Chauhan, Abhishek Kumar and Somitra Sanadhya<br />
             <em>SSS 2023</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/sss" target="_blank" rel="noopener">Springer SSS</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{bijwe2022grover, title={Implementing Grover Oracle for Lightweight Block Ciphers under Depth Constraints}, author={Bijwe, Subodh and Chauhan, Amit Kumar and Sanadhya, Somitra}, booktitle={ACISP}, year={2022}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Implementing Grover Oracle for Lightweight Block Ciphers under Depth Constraints</strong><span class="pub-year">2022</span></div>
             Subodh Bijwe, Amit Kumar Chauhan and Somitra Sanadhya<br />
             <em>ACISP 2022</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/acisp" target="_blank" rel="noopener">Springer ACISP</a>
+            </div>
           </li>
-          <li data-cat="eprint" data-bib="@misc{chauhan2022fox, title={Quantum Security of Lai-Massey based FOX construction}, author={Chauhan, Amit Kumar and Sanadhya, Somitra Kumar}, howpublished={IACR Cryptology ePrint Archive 2022/1001}, year={2022}}">
+          <li data-cat="eprint">
             <div class="pub-head"><strong>Quantum Security of Lai-Massey based FOX construction</strong><span class="pub-year">2022</span></div>
             Amit Kumar Chauhan and Somitra Kumar Sanadhya<br />
             <em>IACR Cryptol. ePrint Arch. 2022: 1001</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://eprint.iacr.org/2022/1001" target="_blank" rel="noopener">IACR ePrint</a>
+            </div>
           </li>
-          <li data-cat="journal" data-bib="@article{chauhan2021tosc, title={Quantum Free-start Collision Attacks on Double Block Length Hash Functions}, author={Chauhan, Amit Kumar and Kumar, Abhishek and Sanadhya, Somitra}, journal={IACR Transactions on Symmetric Cryptology}, year={2021}}">
+          <li data-cat="journal">
             <div class="pub-head"><strong>Quantum Free-start Collision Attacks on Double Block Length Hash Functions</strong><span class="pub-year">2021</span></div>
             Amit Kumar Chauhan, Abhishek Kumar and Somitra Sanadhya<br />
             <em>IACR Transactions on Symmetric Cryptology (ToSC) 2021</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://tosc.iacr.org/" target="_blank" rel="noopener">IACR ToSC</a>
+            </div>
           </li>
-          <li data-cat="journal" data-bib="@article{gupta2021gpu, title={PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber}, author={Gupta, Naina and Jati, Arpan and Chauhan, Amit Kumar and Chattopadhyay, Anupam}, journal={IEEE Transactions on Parallel and Distributed Systems}, year={2021}}">
+          <li data-cat="journal">
             <div class="pub-head"><strong>PQC Acceleration using GPUs: FrodoKEM, NewHope, and Kyber</strong><span class="pub-year">2021</span></div>
             Naina Gupta, Arpan Jati, Amit Kumar Chauhan and Anupam Chattopadhyay<br />
             <em>IEEE Transactions on Parallel Distributed Systems 2021</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener">IEEE Xplore</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{chauhan2020aria, title={Quantum Resource Estimates for Grover's Key Search on ARIA}, author={Chauhan, Amit Kumar and Sanadhya, Somitra}, booktitle={SPACE}, year={2020}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Quantum Resource Estimates for Grover's Key Search on ARIA</strong><span class="pub-year">2020</span></div>
             Amit Kumar Chauhan and Somitra Sanadhya<br />
             <em>SPACE 2020</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/space" target="_blank" rel="noopener">Springer SPACE</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{chang2018ibe, title={Revocable Identity-based Encryption from Codes with Rank Metric}, author={Chang, Donghoon and Chauhan, Amit Kumar and Kumar, Sandeep and Sanadhya, Somitra}, booktitle={CT-RSA}, year={2018}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Revocable Identity-based Encryption from Codes with Rank Metric</strong><span class="pub-year">2018</span></div>
             Donghoon Chang, Amit Kumar Chauhan, Sandeep Kumar and Somitra Sanadhya<br />
             <em>CT-RSA 2018</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/ctrsa" target="_blank" rel="noopener">Springer CT-RSA</a>
+            </div>
           </li>
-          <li data-cat="journal" data-bib="@article{agrawal2018rcb, title={RCB: Leakage-Resilient Authenticated Encryption via Re-Keying}, author={Agrawal, Megha and Bansal, Tarun and Chang, Donghoon and Chauhan, Amit Kumar and Kang, Jinkeon and Sanadhya, Somitra}, journal={Journal of Supercomputing}, year={2018}}">
+          <li data-cat="journal">
             <div class="pub-head"><strong>RCB: Leakage-Resilient Authenticated Encryption via Re-Keying</strong><span class="pub-year">2018</span></div>
             Megha Agrawal, Tarun Bansal, Donghoon Chang, Amit Kumar Chauhan, Jinkeon Kang and Somitra Sanadhya<br />
             <em>Journal of Supercomputing 2018</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/journal/11227" target="_blank" rel="noopener">Springer</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{chang2016leakage, title={Exploiting the Leakage: Analysis of Some Authenticated Encryption Schemes}, author={Chang, Donghoon and Chauhan, Amit Kumar and Gupta, Naina and Jati, Arpan and Sanadhya, Somitra}, booktitle={SPACE}, year={2016}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Exploiting the Leakage: Analysis of Some Authenticated Encryption Schemes</strong><span class="pub-year">2016</span></div>
             Donghoon Chang, Amit Kumar Chauhan, Naina Gupta, Arpan Jati and Somitra Sanadhya<br />
             <em>SPACE 2016</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/space" target="_blank" rel="noopener">Springer SPACE</a>
+            </div>
           </li>
-          <li data-cat="conference" data-bib="@inproceedings{chang2015apollo, title={Apollo: End-to-End Verifiable Voting Protocol using Mixnet and Hidden Tweaks}, author={Chang, Donghoon and Chauhan, Amit Kumar and Noufal K, Muhammed and Kang, Jinkeon}, booktitle={ICISC}, year={2015}}">
+          <li data-cat="conference">
             <div class="pub-head"><strong>Apollo: End-to-End Verifiable Voting Protocol using Mixnet and Hidden Tweaks</strong><span class="pub-year">2015</span></div>
             Donghoon Chang, Amit Kumar Chauhan, Muhammed Noufal K and Jinkeon Kang<br />
             <em>ICISC 2015</em>
+            <div class="pub-actions">
+              <a class="pub-link" href="https://link.springer.com/conference/icisc" target="_blank" rel="noopener">Springer ICISC</a>
+            </div>
           </li>
         </ul>
 
@@ -396,6 +433,9 @@ em{color:var(--teal-dark)}
           <li>
             <div class="pub-head"><strong>Insider-Secure Signcryption with Multi-User Security from Discrete-Logarithm Assumptions</strong><span class="pub-year">Preprint</span></div>
             Donghoon Chang, Amit Kumar Chauhan and Somitra Sanadhya
+            <div class="pub-actions">
+              <a class="pub-link" href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR ePrint Archive</a>
+            </div>
           </li>
         </ul>
       </section>
@@ -585,33 +625,6 @@ em{color:var(--teal-dark)}
         li.style.display = matchesCat && matchesQuery ? '' : 'none';
       });
     }
-
-    // Inject BibTeX action buttons & boxes
-    document.querySelectorAll('#pubList > li[data-bib]').forEach((li) => {
-      const bib = li.dataset.bib;
-      const actions = document.createElement('div');
-      actions.className = 'pub-actions';
-
-      const toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'chip-btn';
-      toggleBtn.textContent = 'BibTeX';
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'chip-btn';
-      copyBtn.textContent = 'Copy BibTeX';
-
-      const box = document.createElement('pre');
-      box.className = 'bibtex-box';
-      box.textContent = bib;
-
-      toggleBtn.onclick = () => box.classList.toggle('open');
-      copyBtn.onclick = () => copyText(bib, 'BibTeX copied');
-
-      actions.append(toggleBtn, copyBtn);
-      li.append(actions, box);
-    });
 
     // Keyboard arrow navigation for tabs
     const tablist = document.querySelector('nav[role="tablist"]');
