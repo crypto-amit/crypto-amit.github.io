@@ -61,7 +61,7 @@ nav button.active{color:var(--link);background:rgba(43,108,176,.09)}
 /* Main container */
 .container{max-width:1180px;margin:0 auto;padding:2.75rem 1.5rem 5rem;display:grid;grid-template-columns:300px minmax(0,1fr);gap:3rem;align-items:start}
 
-/* Left profile column (matches screenshot) */
+/* Left profile column */
 .profile-rail{position:sticky;top:96px;text-align:center}
 .avatar{width:215px;height:215px;border-radius:50%;object-fit:cover;object-position:center 20%;display:block;margin:0 auto 1.45rem;box-shadow:0 6px 22px rgba(0,0,0,.08)}
 .profile-name{margin:0 0 .35rem;font-size:1.75rem;font-weight:500;line-height:1.2;letter-spacing:-.02em;color:var(--text)}
@@ -78,14 +78,12 @@ main{min-width:0}
 .tab-panel.active{display:block}
 @keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
+.about-section,.interests-section,.education-section,.experience-section{margin-bottom:2rem}
 .about-heading{margin:0 0 1.15rem;font-size:2.1rem;font-weight:500;letter-spacing:-.025em;color:var(--text)}
 .about-prose p{margin:0 0 1.15rem;font-size:1.02rem;line-height:1.68;color:var(--text)}
 
-.two-col-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.25rem;margin-top:2rem;align-items:start}
-.two-col-meta h3{margin:0 0 .85rem;font-size:1.3rem;font-weight:600;letter-spacing:-.015em;color:var(--text)}
-
-.interests-list{margin:0;padding-left:1.2rem;color:var(--text)}
-.interests-list li{margin:.35rem 0;font-size:.98rem;line-height:1.55}
+.interests-list{margin:0;padding-left:1.35rem;color:var(--text)}
+.interests-list li{margin:.4rem 0;font-size:.99rem;line-height:1.55}
 
 .edu-list{list-style:none;margin:0;padding:0}
 .edu-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.15rem .65rem;margin-bottom:1rem;align-items:start}
@@ -94,9 +92,9 @@ main{min-width:0}
 .edu-degree{font-size:.98rem;font-weight:500;line-height:1.4;color:var(--text)}
 .edu-school{font-size:.9rem;color:var(--muted);line-height:1.35}
 
-/* Secondary tabs */
+/* Secondary tabs & shared lists */
 h2{display:flex;align-items:center;gap:.65rem;margin:2rem 0 1rem;padding-bottom:.65rem;border-bottom:1px solid var(--border);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--text)}
-.tab-panel>h2:first-child{margin-top:0}
+.tab-panel>h2:first-child,.about-section>h2:first-child,.interests-section>h2:first-child,.education-section>h2:first-child,.experience-section>h2:first-child{margin-top:0}
 ul.std-list{list-style:none;padding:0;margin:0 0 1.4rem}
 ul.std-list>li{position:relative;margin:0 0 .7rem;padding:.95rem 1.15rem .95rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 12px rgba(18,43,59,.03)}
 ul.std-list>li::before{content:"";position:absolute;left:0;top:.95rem;bottom:.95rem;width:3px;border-radius:4px;background:var(--teal)}
@@ -134,7 +132,6 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
   .container{grid-template-columns:1fr;gap:2rem;padding-top:1.75rem}
   .profile-rail{position:static}
   .avatar{width:165px;height:165px}
-  .two-col-meta{grid-template-columns:1fr;gap:1.5rem}
   .news-item{grid-template-columns:1fr}
 }
 @media print{
@@ -200,74 +197,134 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
     </aside>
 
     <main>
-      <!-- HOME (Reference-style layout) -->
+      <!-- HOME -->
       <section id="tab-home" class="tab-panel active" role="tabpanel">
-        <h2 class="about-heading">About me</h2>
-        <div class="about-prose">
-          <p>
-            I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, working between Gurugram and Bengaluru, India. I earned my Ph.D. in Computer Science and Engineering from the <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology Ropar</a>, with a dissertation on the post-quantum security of symmetric-key cryptosystems. My work focuses on post-quantum cryptography, symmetric-key and quantum cryptanalysis, cryptographic engineering, and side-channel security.
-          </p>
-          <p>
-            Previously, I worked as a Research Engineer in the PQC group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a>, New Delhi, and as a Postdoctoral Fellow at IIT Jodhpur. Alongside research, I serve as a Co-Supervisor at NIT Durgapur, Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a>, and Guest Faculty with BICIT, BSF.
-          </p>
-        </div>
-
-        <div class="two-col-meta">
-          <div>
-            <h3>Interests</h3>
-            <ul class="interests-list">
-              <li>Post-Quantum Cryptography</li>
-              <li>Quantum Computation and Cryptanalysis</li>
-              <li>Security &amp; Privacy Protocols</li>
-              <li>Cryptographic Engineering</li>
-              <li>Side-Channel Attacks &amp; Countermeasures</li>
-              <li>Formal Verification (Isabelle/HOL, Coq)</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Education</h3>
-            <ul class="edu-list">
-              <li class="edu-item">
-                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
-                <div>
-                  <div class="edu-degree">Ph.D. in Computer Science, 2022</div>
-                  <div class="edu-school">Indian Institute of Technology Ropar</div>
-                </div>
-              </li>
-              <li class="edu-item">
-                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
-                <div>
-                  <div class="edu-degree">M.Tech. in Computer Science, 2016</div>
-                  <div class="edu-school">Indraprastha Institute of Information Technology (IIIT-D), Delhi</div>
-                </div>
-              </li>
-              <li class="edu-item">
-                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
-                <div>
-                  <div class="edu-degree">M.Sc. in Mathematics, 2006</div>
-                  <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
-                </div>
-              </li>
-              <li class="edu-item">
-                <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
-                <div>
-                  <div class="edu-degree">B.Sc. in Pyhics, Mathematics, 2004</div>
-                  <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
-                </div>
-              </li>
-            </ul>
+        <div class="about-section">
+          <h2 class="about-heading">About me</h2>
+          <div class="about-prose">
+            <p>
+              I am a Senior Research Associate in the Post-Quantum Cryptography (PQC) Centre of Excellence at <a href="https://www.qnulabs.com/" target="_blank" rel="noopener">QNu Labs Pvt. Ltd.</a>, working between Gurugram and Bengaluru, India. I earned my Ph.D. in Computer Science and Engineering from the <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology Ropar</a>, with a dissertation on the post-quantum security of symmetric-key cryptosystems. My work focuses on post-quantum cryptography, symmetric-key and quantum cryptanalysis, cryptographic engineering, and side-channel security.
+            </p>
+            <p>
+              Previously, I worked as a Research Engineer in the PQC group at the <a href="https://www.cdot.in/" target="_blank" rel="noopener">Centre for Development of Telematics (C-DOT)</a>, New Delhi, and as a Postdoctoral Fellow at IIT Jodhpur. Alongside research, I serve as a Co-Supervisor at NIT Durgapur, Adjunct Faculty at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener">IIIT Naya Raipur</a>, and Guest Faculty with BICIT, BSF.
+            </p>
           </div>
         </div>
 
-        <h2>Work Experience &amp; Services</h2>
-        <ul class="std-list">
-          <li><strong>Research Engineer</strong> — Centre for Development of Telematics (C-DOT), New Delhi (Nov 2022 – Jul 2023)</li>
-          <li><strong>Postdoctoral Fellow</strong> — Indian Institute of Technology Jodhpur (Apr 2022 – Oct 2022)</li>
-          <li><strong>Technical Skills</strong> — C, C++, Python, liboqs, OpenSSL, wolfSSL, PKI, TLS 1.3, IPsec/IKE, PKCS #11, Isabelle/HOL, Coq</li>
-          <li><strong>Advisory &amp; Reviewing</strong> — Industry expert for B.Tech. ECE (Quantum Technology) curriculum at SGT University (Nov 2026); Reviewer for IEEE TIFS; Sub-reviewer for Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</li>
-          <li><strong>Honors</strong> — CSIR-NET (JRF) in Mathematics (AIR 74, 2010); GATE in Mathematics (AIR 235, 2011); Life Member, CRSI (S/0262)</li>
-        </ul>
+        <div class="interests-section">
+          <h2>Research Interests</h2>
+          <ul class="interests-list">
+            <li>Post-Quantum Cryptography</li>
+            <li>Quantum Computation and Cryptanalysis</li>
+            <li>Security &amp; Privacy Protocols</li>
+            <li>Cryptographic Engineering</li>
+            <li>Side-Channel Attacks &amp; Countermeasures</li>
+            <li>Formal Verification (Isabelle/HOL, Coq)</li>
+          </ul>
+        </div>
+
+        <div class="education-section">
+          <h2>Education</h2>
+          <ul class="edu-list">
+            <li class="edu-item">
+              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+              <div>
+                <div class="edu-degree">Ph.D. in Computer Science, 2022</div>
+                <div class="edu-school">Indian Institute of Technology Ropar</div>
+              </div>
+            </li>
+            <li class="edu-item">
+              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+              <div>
+                <div class="edu-degree">M.Tech. in Computer Science, 2016</div>
+                <div class="edu-school">Indraprastha Institute of Information Technology (IIIT-D), Delhi</div>
+              </div>
+            </li>
+            <li class="edu-item">
+              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+              <div>
+                <div class="edu-degree">M.Sc. in Mathematics, 2006</div>
+                <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
+              </div>
+            </li>
+            <li class="edu-item">
+              <span class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+              <div>
+                <div class="edu-degree">B.Sc. in Physics, Mathematics, 2004</div>
+                <div class="edu-school">MJP Rohilkhand University, Bareilly</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="experience-section">
+          <h2>Work Experience</h2>
+          <ul class="std-list">
+            <li>
+              <strong>Senior Research Associate</strong>
+              <ul class="std-list">
+                <li>PQC Centre of Excellence, QNu Labs Pvt. Ltd., Gurugram / Bengaluru</li>
+                <li>Co-Supervisor (ECE), NIT Durgapur &bull; Adjunct Faculty, IIIT Naya Raipur &bull; Guest Faculty, BICIT (BSF)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Research Engineer</strong>
+              <ul class="std-list">
+                <li>Centre for Development of Telematics (C-DOT), New Delhi</li>
+                <li>Nov 2022 – Jul 2023</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Postdoctoral Fellow</strong>
+              <ul class="std-list">
+                <li>Indian Institute of Technology Jodhpur, India</li>
+                <li>Apr 2022 – Oct 2022</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Research Assistant</strong>
+              <ul class="std-list">
+                <li>Indraprastha Institute of Information Technology Delhi (IIIT-D), India</li>
+                <li>Aug 2016 – Dec 2017</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Research Associate</strong>
+              <ul class="std-list">
+                <li>Indraprastha Institute of Information Technology Delhi (IIIT-D), India</li>
+                <li>Nov 2011 – Mar 2013</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Teaching Assistant (Ph.D. / M.Tech.)</strong>
+              <ul class="std-list">
+                <li>IIT Ropar (2018–2022): Theory of Computation, Data Structures &amp; Algorithms, Applied Cryptography, Algorithms, Foundations of CS</li>
+                <li>IIIT Delhi (2013–2017): Applied Cryptography, Theory of Modern Cryptography, Topics in Cryptanalysis, Elementary Number Theory, Discrete Mathematics</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Assistant Professor (Mathematics)</strong>
+              <ul class="std-list">
+                <li>KCC Institute of Technology and Management, Greater Noida</li>
+                <li>Aug 2010 – Nov 2011</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Lecturer (Mathematics)</strong>
+              <ul class="std-list">
+                <li>Noida Institute of Engineering and Technology (NIET), Greater Noida</li>
+                <li>Aug 2008 – Aug 2010</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h2>Services &amp; Honors</h2>
+          <ul class="std-list">
+            <li><strong>Technical Skills</strong> — C, C++, Python, liboqs, OpenSSL, wolfSSL, PKI, TLS 1.3, IPsec/IKE, PKCS #11, Isabelle/HOL, Coq</li>
+            <li><strong>Advisory &amp; Reviewing</strong> — Industry expert for B.Tech. ECE (Quantum Technology) curriculum at SGT University (Nov 2026); Reviewer for IEEE TIFS; Sub-reviewer for Asiacrypt, Indocrypt, SAC, SPACE, ACNS, ICISC, ACISP</li>
+            <li><strong>Honors</strong> — CSIR-NET (JRF) in Mathematics (AIR 74, 2010); GATE in Mathematics (AIR 235, 2011); Life Member, CRSI (S/0262)</li>
+          </ul>
+        </div>
       </section>
 
       <!-- PUBLICATIONS -->
