@@ -10,10 +10,27 @@
   <meta property="og:type" content="profile" />
   <meta property="og:image" content="https://crypto-amit.github.io/profile.jpg" />
   <meta property="og:url" content="https://crypto-amit.github.io/" />
+  <link rel="canonical" href="https://crypto-amit.github.io/" />
   <title>Amit Kumar Chauhan | Cryptography Researcher &amp; Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Amit Kumar Chauhan",
+    "jobTitle": "Senior Research Associate",
+    "affiliation": { "@type": "Organization", "name": "QNu Labs Pvt. Ltd." },
+    "url": "https://crypto-amit.github.io/",
+    "sameAs": [
+      "https://github.com/crypto-amit",
+      "https://www.linkedin.com/in/amitkrypt/",
+      "https://dblp.org/search?q=Amit%20Kumar%20Chauhan",
+      "https://eprint.iacr.org/search?q=Amit+Kumar+Chauhan"
+    ]
+  }
+  </script>
   <style>
 :root {
   color-scheme: light;
@@ -184,12 +201,12 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       <a class="brand" href="#home" onclick="showTab('home'); return false;">Amit Kumar Chauhan</a>
       <div class="nav-wrap">
         <nav aria-label="Primary" role="tablist">
-          <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" onclick="showTab('home')">Home</button>
-          <button type="button" data-tab="publications" role="tab" aria-selected="false" onclick="showTab('publications')">Publications</button>
-          <button type="button" data-tab="blogs" role="tab" aria-selected="false" onclick="showTab('blogs')">Blogs &amp; News</button>
-          <button type="button" data-tab="talks" role="tab" aria-selected="false" onclick="showTab('talks')">Invited Talks</button>
-          <button type="button" data-tab="teaching" role="tab" aria-selected="false" onclick="showTab('teaching')">Teaching</button>
-          <button type="button" data-tab="contact" role="tab" aria-selected="false" onclick="showTab('contact')">Contact</button>
+          <button type="button" class="active" id="tab-btn-home" data-tab="home" role="tab" aria-selected="true" aria-controls="tab-home" onclick="showTab('home')">Home</button>
+          <button type="button" id="tab-btn-publications" data-tab="publications" role="tab" aria-selected="false" aria-controls="tab-publications" onclick="showTab('publications')">Publications</button>
+          <button type="button" id="tab-btn-blogs" data-tab="blogs" role="tab" aria-selected="false" aria-controls="tab-blogs" onclick="showTab('blogs')">Blogs &amp; News</button>
+          <button type="button" id="tab-btn-talks" data-tab="talks" role="tab" aria-selected="false" aria-controls="tab-talks" onclick="showTab('talks')">Invited Talks</button>
+          <button type="button" id="tab-btn-teaching" data-tab="teaching" role="tab" aria-selected="false" aria-controls="tab-teaching" onclick="showTab('teaching')">Teaching</button>
+          <button type="button" id="tab-btn-contact" data-tab="contact" role="tab" aria-selected="false" aria-controls="tab-contact" onclick="showTab('contact')">Contact</button>
         </nav>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">Dark</button>
       </div>
@@ -231,7 +248,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
 
     <main>
       <!-- HOME -->
-      <section id="tab-home" class="tab-panel active" role="tabpanel">
+      <section id="tab-home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-home">
         <div class="about-section">
           <h2 class="about-heading">About me</h2>
           <div class="about-prose">
@@ -243,7 +260,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
             </p>
           </div>
         </div>
-        
+
         <div class="interests-section">
           <h2>Research &amp; Engineering Focus</h2>
           <div class="topic-tags" role="list">
@@ -331,7 +348,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       </section>
 
       <!-- PUBLICATIONS -->
-      <section id="tab-publications" class="tab-panel" role="tabpanel">
+      <section id="tab-publications" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-publications">
         <h2>Publications <span class="note-small">[Author naming convention: <a href="https://www.ams.org/learning-careers/leaders/CultureStatement04.pdf" target="_blank" rel="noopener">culture statement</a>]</span></h2>
 
         <div class="pub-toolbar">
@@ -452,6 +469,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
             </div>
           </li>
         </ul>
+        <p class="note-small" id="pubEmpty" hidden>No matching publications found.</p>
 
         <h2>Manuscripts</h2>
         <ul class="std-list">
@@ -463,11 +481,11 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       </section>
 
       <!-- BLOGS & NEWS -->
-      <section id="tab-blogs" class="tab-panel" role="tabpanel">
+      <section id="tab-blogs" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-blogs">
         <div class="blogs-section">
           <h2>Blogs</h2>
           <ul class="std-list">
-            <li><em>Blog posts coming soon. </em> Practical write-ups on PQC migration, CBOM inventorying, cryptographic libraries, and side-channel engineering will be linked here.</li>
+            <li><em>Blog posts coming soon.</em> Practical write-ups on PQC migration, CBOM inventorying, cryptographic libraries, and side-channel engineering will be linked here.</li>
           </ul>
         </div>
 
@@ -511,7 +529,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       </section>
 
       <!-- INVITED TALKS -->
-      <section id="tab-talks" class="tab-panel" role="tabpanel">
+      <section id="tab-talks" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-talks">
         <h2>Invited Talks &amp; Briefings</h2>
         <ul class="std-list">
           <li><strong>Building Quantum-Secure Communication Networks.</strong> Telecom Regulatory Authority of India (TRAI). September 2026.</li>
@@ -528,7 +546,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       </section>
 
       <!-- TEACHING -->
-      <section id="tab-teaching" class="tab-panel" role="tabpanel">
+      <section id="tab-teaching" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-teaching">
         <h2>Teaching &amp; Supervision</h2>
         <ul class="std-list">
           <li>
@@ -607,7 +625,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
       </section>
 
       <!-- CONTACT -->
-      <section id="tab-contact" class="tab-panel" role="tabpanel">
+      <section id="tab-contact" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-contact">
         <h2>Contact</h2>
         <div class="contact-grid">
           <div class="contact-card">
@@ -626,6 +644,7 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
             <p>
               <a href="https://github.com/crypto-amit" target="_blank" rel="noopener">GitHub</a> &bull;
               <a href="https://www.linkedin.com/in/amitkrypt/" target="_blank" rel="noopener">LinkedIn</a> &bull;
+              <a href="https://dblp.org/search?q=Amit%20Kumar%20Chauhan" target="_blank" rel="noopener">dblp</a> &bull;
               <a href="https://eprint.iacr.org/search?q=Amit+Kumar+Chauhan" target="_blank" rel="noopener">IACR ePrint</a>
             </p>
           </div>
@@ -712,11 +731,16 @@ ul.std-list ul.std-list>li::before{top:.7rem;bottom:.7rem;background:#b6ded8}
 
     function filterPubs() {
       const q = (document.getElementById('pubSearch')?.value || '').trim().toLowerCase();
+      let visible = 0;
       document.querySelectorAll('#pubList > li').forEach((li) => {
         const matchesCat = activePubCat === 'all' || li.dataset.cat === activePubCat;
         const matchesQuery = !q || li.textContent.toLowerCase().includes(q);
-        li.style.display = matchesCat && matchesQuery ? '' : 'none';
+        const show = matchesCat && matchesQuery;
+        li.style.display = show ? '' : 'none';
+        if (show) visible += 1;
       });
+      const empty = document.getElementById('pubEmpty');
+      if (empty) empty.hidden = visible > 0;
     }
 
     const tablist = document.querySelector('nav[role="tablist"]');
